@@ -74,7 +74,8 @@
 .paper h2{font-size:clamp(1.6rem,3.2vw,2.45rem);max-width:52rem;line-height:1.13}.authors{max-width:53rem;margin:.9rem 0;color:var(--muted)}
 .paper-links{display:flex;gap:.6rem 1.3rem;flex-wrap:wrap;font-weight:600;font-size:.92rem}
 .citation{border-block:1px solid var(--line);padding:.72rem 0;margin-top:1.3rem}
-.citation summary{font-weight:620;list-style-position:inside;width:fit-content}
+.citation-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.citation-heading h3{margin:0;font-size:1.1rem;font-weight:650}
 .citation pre{background:var(--tint);white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--mono);font-size:.85rem;padding:1rem;max-width:100%;border-radius:.5rem}
 #copy-status{margin-left:.6rem}
 dialog{width:min(48rem,calc(100% - 1.9rem));max-height:92dvh;border:1px solid #d2cfe1;border-radius:.9rem;padding:0;color:var(--ink);overflow:auto;box-shadow:0 24px 100px #11122650}
