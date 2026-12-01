@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Advanced CUDA example · Tide Gates · VeriWorld</title>
+  <meta name="description" content="Build an Unreal test for vision-language models with a coding agent. Run a two-turn CUDA wave-control task and diagnose failures by changing the observations.">
+  <link rel="icon" href="assets/project-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/project.css">
+  <link rel="stylesheet" href="css/tutorial.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to tutorial</a>
+<header class="mast"><nav class="wrap nav" aria-label="Project navigation">
+  <a class="brand" href="index.html"><span class="cube" aria-hidden="true"></span>VeriWorld</a>
+  <a href="index.html" class="return">Project overview</a>
+</nav></header>
+<main id="main">
+<article>
+  <header class="opening reading">
+    <p class="eyebrow">Advanced CUDA example</p>
+    <h1>Tune two <em>wave sources</em></h1>
+    <p class="intro">Can a vision-language model tune two wave sources to raise a crest at a buoy? Use a coding agent to build the test in Unreal, score the model’s actions and investigate which observations help it recover from a failure.</p>
+  </header>
+  <figure class="film wide">
+    <video controls playsinline preload="metadata" poster="assets/agent-tutorial/advanced-wave.webp" aria-label="Build an Unreal Test for VLMs. Narrated tutorial with the Tide Gates example.">
+      <source src="assets/agent-tutorial/advanced-wave.mp4" type="video/mp4">
+      <track kind="captions" srclang="en" label="English" src="assets/agent-tutorial/advanced-wave.vtt">
+      <track kind="chapters" srclang="en" label="Chapters" src="assets/agent-tutorial/advanced-wave-chapters.vtt">
+    </video>
+    <figcaption>Tide Gates, from the first prompt to a two-turn episode. English narration and captions. The in-engine actions shown are scripted controls.</figcaption>
+  </figure>
+  <div class="reading">
+    <p class="kitline">Follow along with the <a href="assets/agent-tutorial/agent-tutorial-kit.zip" download>tutorial kit</a>. It includes the games, runtime shaders, model loop and diagnosis script. The prompts below are written for your coding agent.</p>
+    <section id="builder">
+      <h2>Start from the release</h2>
+      <p>Use Windows, a CUDA-capable NVIDIA GPU, Git, Python 3.13 and FFmpeg on your PATH. The runtime ships as a separate 4.81 GB archive. Allow room for the download parts, the assembled archive and the extracted game.</p>
+      <blockquote><span>Prompt for your agent</span>Clone VeriWorld at the revision used in this tutorial. Fetch the matching Windows runtime, verify its checksums and locate the Shipping executable. Install the Python dependencies and unpack the tutorial kit alongside the clone. Show me which executable we will run.</blockquote>
+      <p>Run the following in PowerShell from the folder containing the downloaded kit. The pinned clone includes the manifest and downloader for the Windows release. The downloader checks each part and the assembled archive. <a href="https://github.com/VITA-Group/VeriWorld/tree/1ae377c5211a851502989e9fca9ca7b72c60f02a">Source revision</a> · <a href="https://github.com/yanyanzheng96/VeriWorld-release/releases/tag/paper-artifacts-2026-11-03-rc1">Binary release</a></p>
+      <pre><code>git clone https://github.com/VITA-Group/VeriWorld.git
+git -C VeriWorld checkout 1ae377c5211a851502989e9fca9ca7b72c60f02a
+py -3.13 -m venv .venv
+$py = (Resolve-Path .venv/Scripts/python.exe).Path
+$src = (Resolve-Path VeriWorld).Path
+&amp; $py -m pip install -r "$src/requirements.txt"
+&amp; $py "$src/download_veriworld.py" windows --output downloads
+&amp; $py -m zipfile -e downloads/VeriWorld-Windows-hardened-F.zip runtime
+$bin = (Get-ChildItem runtime -Recurse -File -Filter demo1-Win64-Shipping.exe).FullName
+&amp; $py -m zipfile -e agent-tutorial-kit.zip .
+Set-Location agent-tutorial-kit</code></pre>
+    </section>
+    <section>
+      <h2>Specify what the VLM must do</h2>
+      <blockquote><span>Prompt for your agent</span>Build Tide Gates. Put two wave emitters in a tank and mark a sampling buoy. Let me turn the left emitter through four phase settings. Compile the wave shader at runtime on CUDA. Show the moving wave surface and score the signed crest at the buoy at calibration time. Record one successful run.</blockquote>
+      <p>The worked implementation is in <code>tide_scene.py</code>, <code>shaders/tide.slang</code> and <code>tide_gates.py</code>. The scene compiles the Slang kernel through the release’s CUDA backend. It reads back a 48 × 48 grid and uses a sample of those vertices to draw the surface in Unreal.</p>
+      <pre><code>&amp; $py capture_tide.py --source $src --binary $bin --variant single --seed 0 --output runs/first-game</code></pre>
+      <p>Open the recording from the output folder. You should see two trains of crests cross the tank, the buoy at their intersection and the surface change after the phase adjustment. The launcher renders offscreen. The recording and PNGs are the Unreal viewport. In the single-control fixture the right emitter is already calibrated.</p>
+    </section>
+    <section>
+      <h2>Change the task and check the score</h2>
+      <blockquote><span>Next prompt</span>Unlock the right emitter. Move the buoy 54 cm along the tank’s x-axis and allow two commands, one per emitter. Keep the pass threshold at 0.84. Run a known-good controller and a deliberately mistuned controller on seed 0. Show both receipts.</blockquote>
+      <p>The kit calls this version <code>twin</code>. Each command sets an absolute phase of 0°, 90°, 180° or 270°. The verifier reads the signed crest from the GPU buffer after the final command. Validate both sides of the threshold before spending a model call.</p>
+      <pre><code>$game = @('--source', $src, '--binary', $bin, '--variant', 'twin', '--seed', '0')
+&amp; $py agent_loop.py @game --controller reference --output runs/reference
+&amp; $py agent_loop.py @game --controller contrast --output runs/contrast</code></pre>
+      <figure class="trace"><img src="assets/agent-tutorial/episode.webp" loading="lazy" width="1440" height="270" alt="Three calibrated Unreal views of the same buoy, before a move, after adjusting the left source and after adjusting the right source.">
+      <figcaption>Reference controller, seed 0. The crest starts at −0.96276, reaches 0.02109 after left 180°, and reaches 0.96276 after right 0°. The contrasting sequence, left 0° then right 180°, finishes at −0.96276. Both sequences use legal actions. <a href="assets/agent-tutorial/agent-tutorial-kit.zip" download>Frames and receipts in the kit</a></figcaption></figure>
+    </section>
+    <section id="run">
+      <h2>Let the VLM take the controls</h2>
+      <blockquote><span>Next prompt</span>Connect my configured vision-language model through the release client. At every turn, give it the calibrated Unreal image, the goal and its legal moves. Accept a single JSON action, apply it in the running game and capture the next image. Save what the model saw, what it said and what the verifier measured.</blockquote>
+      <p>Copy the release’s config template. Set <code>base_url</code>, <code>model</code> and <code>client_options.expected_model</code> for your provider. Keep <code>name</code> as <code>example-model</code> for the commands below. Set <code>VERIWORLD_API_KEY</code> in your local environment. The example reads the key from that variable.</p>
+      <pre><code>Copy-Item "$src/model_configs.example.json" model_configs.json
+# Edit model_configs.json for your own vision-capable endpoint.
+$model = @('--model-config', 'model_configs.json', '--model', 'example-model')
+&amp; $py agent_loop.py @game @model --harness image --output runs/image
+&amp; $py diagnose.py runs --output diagnosis.json</code></pre>
+      <p>For example, a reply of <code>{"source":"left","phase_deg":180}</code> changes the left emitter in Unreal. The next request carries the resulting view and lists the remaining source. Open <code>runs/image/episode.json</code> alongside its turn PNGs to inspect the prompt, raw reply, accepted action and crest. An invalid reply, provider error or incomplete episode is unscored. A legal trajectory that misses the threshold is a game failure.</p>
+    </section>
+    <section id="test">
+      <h2>Grow a diagnosis tree one run at a time</h2>
+      <blockquote><span>Next prompt</span>Find an image-only failure with valid actions. Replay that fixture with one extra observation at a time. First expose only the buoy’s signed crest. In a separate run expose only the accepted action history. Match the pixels wherever the action prefix matches. Update the diagnosis tree after each run and tell me which explanation still needs a test.</blockquote>
+      <p>Hold the binary, game version, fixture, model settings and action budget fixed. Use sibling output folders so runs share the calibrated-frame cache. On a shared action prefix the model receives byte-identical images. Different commands can produce different subsequent images.</p>
+      <pre><code>&amp; $py agent_loop.py @game @model --harness gauge --output runs/gauge
+&amp; $py diagnose.py runs --output diagnosis.json
+&amp; $py agent_loop.py @game @model --harness action-log --output runs/action-log
+&amp; $py diagnose.py runs --output diagnosis.json</code></pre>
+      <ul class="branches">
+        <li><strong>The image-only run passes.</strong> Try another buoy position until you find the behavior you want to investigate.</li>
+        <li><strong>Adding the gauge rescues a failure.</strong> Test whether reading the local wave state is difficult. Repeat on held-out buoy positions.</li>
+        <li><strong>Adding the action log rescues a failure.</strong> Check where the runs diverge. If the first move matches, the second request tests whether access to that move helps. If the first moves already differ, the log was empty when they diverged.</li>
+        <li><strong>Neither change rescues the run.</strong> Ask for a simpler phase-mapping probe with one free emitter. Verify its controls before testing the model again.</li>
+      </ul>
+      <p>The report records matched outcomes and proposes the next experiment. If both cues help, keep both explanations open. The kit has eight distinct buoy placements per variant. Seeds 0 through 7 cover them, then the placements repeat.</p>
+      <aside class="fieldnote"><h3>A failure from the published evaluation</h3>
+      <p>In PlaceOnBottom, Claude Fable 5 passed 10 of 20 fixtures with scene images and anonymous object positions and sizes. It passed all 20 with combined input. On seed 2 the first condition failed and the combined condition passed. Combined input supplied both object color and shape. A color-only run and a shape-only run would test which cue explains the difference. <a href="results.html?task=PlaceOnBottom">Published PlaceOnBottom results</a></p></aside>
+    </section>
+  </div>
+</article>
+</main>
+<footer class="reading end"><a href="workshop.html">Back to the spring tutorial</a></footer>
+</body>
+</html>

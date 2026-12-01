@@ -1,0 +1,2639 @@
+{
+  "campaign": "frontier_release_eval_20261103",
+  "snapshot_date": "2026-11-03",
+  "snapshot_utc": "2026-11-04T04:00:03.612545+00:00",
+  "checked_date": "2026-12-01",
+  "summary": {
+    "planned": 2180,
+    "planned_independent": 2164,
+    "valid": 1430,
+    "passed": 1078,
+    "failed": 352,
+    "pending": 624,
+    "task_families": 11,
+    "task_conditions": 41,
+    "model_condition_rows": 164,
+    "scored_rows": 163,
+    "snapshot_status_counts": {
+      "valid": 1430,
+      "infrastructure_invalid": 2,
+      "provider_output_limit_unscored": 2,
+      "provider_refusal_unscored": 9,
+      "provider_content_filter_unscored": 1,
+      "pending": 624,
+      "valid_duplicate_geometry_execution_only": 1,
+      "evidence_not_retrieved_unscored": 106,
+      "deadline_unscored": 5
+    }
+  },
+  "models": [
+    {
+      "id": "claude-fable-5",
+      "label": "Claude Fable 5",
+      "protocol": "openai"
+    },
+    {
+      "id": "claude-opus-5-5",
+      "label": "Claude Opus 5.5",
+      "protocol": "anthropic"
+    },
+    {
+      "id": "gpt-6-astra-2026-09-03",
+      "label": "GPT-6 Astra",
+      "protocol": "openai"
+    },
+    {
+      "id": "gpt-6.1-sol-2026-09-29",
+      "label": "GPT-6.1 Sol",
+      "protocol": "openai"
+    }
+  ],
+  "method": {
+    "denominator": "Each task, model and condition uses all of its valid independent initialized cases. A seed number can recur across distinct configurations. The earliest eligible full-budget attempt for each case is selected within its source and protocol.",
+    "scores": "Success rate is the fraction of valid cases that passed. Billiards uses the mean fraction of target balls pocketed. Valid failures count in both metrics. An empty cell has a null score.",
+    "planned": "Summary planned counts all frozen jobs. Each row's planned value counts independently eligible initializations for that cell.",
+    "coverage": "Pending cases, infrastructure faults, unscored provider responses, deadline exclusions and repeated geometry are omitted from means. Held evidence recovered after the snapshot remains outside the scored sample.",
+    "source_modes": {
+      "as_released": "Released code",
+      "patched_hf_fixture_alignment": "Local fixture-alignment patch for DropToTarget"
+    },
+    "place_on_bottom_V": "Scene images with anonymous object positions and sizes.",
+    "base_source_commit": "789103cd64c556febd6937809dddac99fd686064",
+    "release_tag": "paper-artifacts-2026-11-03-rc1"
+  },
+  "recovery": {
+    "date": "2026-11-26",
+    "recovered": 106,
+    "duplicate_geometry": 13,
+    "maximum_additional_independent": 93,
+    "status": "Recovered evidence awaits local scientific validation and scoring. All reported scores use the frozen November 3 evaluation.",
+    "archive_check": {
+      "exact": 101,
+      "hash_match_size_not_recorded": 5
+    }
+  },
+  "provenance": {
+    "source_directory": "experiments/frontier_release_eval_20261103",
+    "verification": "The snapshot's independent audit checked native-summary scores and earliest eligible selection. A December 1 readback matched the frozen queue, selected per-case scores and audit, recomputed all cell means and counts, and matched every recovered case to the frozen exclusions.",
+    "sha256": {
+      "scope.json": "29b8c7eeb4bb8f94fda7792cc39d1395f9b411de04b66512b6cd2bd0eb216ab9",
+      "status.json": "904605684346b63e215fcf5f8fca31bc7c919a0a31b43f4dd6a6c8fb90def9ef",
+      "queue.json": "e4c201adc2d40e92416cad25e761ef71dcf375fe5332655fae3b5159e2dbf9ed",
+      "scores.json": "51bc0ca8e9b6fea616ef7df871a269a57a07520816f3078f79455898cea3e783",
+      "per_seed.json": "5c9a9845ec28b1a855cb620d86bcb80b6018301f51112072901d8fd7bc172633",
+      "coverage.json": "0ed45daa2a7630aabef7f883e339f99c76931eb6e2b7added657bc40e4dbb3c2",
+      "audit/independent_score_arithmetic_1793764848.json": "05b6bce3f503174cdbc4a53b27129a201e0320f5d454ec67efcbe3714da8766f"
+    },
+    "recovery_summary_sha256": "18144082f9e2af8eef63a474f880625d7fc52a56726339b1c03db86e106606ac"
+  },
+  "rows": [
+    {
+      "task": "Billiards",
+      "condition": "harness_aimline_confirm",
+      "model": "claude-fable-5",
+      "score": 0.8,
+      "display": "0.80",
+      "n": 1,
+      "planned": 6,
+      "passed": 0,
+      "failed": 1,
+      "metric": "mean_pocketed_fraction",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 3,
+        "provider_output_limit_unscored": 2
+      }
+    },
+    {
+      "task": "Billiards",
+      "condition": "harness_aimline_confirm",
+      "model": "claude-opus-5-5",
+      "score": 0.85,
+      "display": "0.85",
+      "n": 2,
+      "planned": 6,
+      "passed": 1,
+      "failed": 1,
+      "metric": "mean_pocketed_fraction",
+      "source_mode": "as_released",
+      "excluded": {
+        "provider_refusal_unscored": 4
+      }
+    },
+    {
+      "task": "Billiards",
+      "condition": "harness_aimline_confirm",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 0.85,
+      "display": "0.85",
+      "n": 6,
+      "planned": 6,
+      "passed": 2,
+      "failed": 4,
+      "metric": "mean_pocketed_fraction",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "Billiards",
+      "condition": "harness_aimline_confirm",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.7,
+      "display": "0.70",
+      "n": 2,
+      "planned": 6,
+      "passed": 0,
+      "failed": 2,
+      "metric": "mean_pocketed_fraction",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 4
+      }
+    },
+    {
+      "task": "Billiards",
+      "condition": "harness_groundtruth",
+      "model": "claude-fable-5",
+      "score": 0.7333333333333334,
+      "display": "0.73",
+      "n": 3,
+      "planned": 6,
+      "passed": 1,
+      "failed": 2,
+      "metric": "mean_pocketed_fraction",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 3
+      }
+    },
+    {
+      "task": "Billiards",
+      "condition": "harness_groundtruth",
+      "model": "claude-opus-5-5",
+      "score": 0.125,
+      "display": "0.12",
+      "n": 4,
+      "planned": 6,
+      "passed": 0,
+      "failed": 4,
+      "metric": "mean_pocketed_fraction",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 2
+      }
+    },
+    {
+      "task": "Billiards",
+      "condition": "harness_groundtruth",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 0.7333333333333334,
+      "display": "0.73",
+      "n": 3,
+      "planned": 6,
+      "passed": 0,
+      "failed": 3,
+      "metric": "mean_pocketed_fraction",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 3
+      }
+    },
+    {
+      "task": "Billiards",
+      "condition": "harness_groundtruth",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.7999999999999999,
+      "display": "0.80",
+      "n": 3,
+      "planned": 6,
+      "passed": 0,
+      "failed": 3,
+      "metric": "mean_pocketed_fraction",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 3
+      }
+    },
+    {
+      "task": "Billiards",
+      "condition": "harness_image",
+      "model": "claude-fable-5",
+      "score": 0.5666666666666667,
+      "display": "0.57",
+      "n": 3,
+      "planned": 6,
+      "passed": 0,
+      "failed": 3,
+      "metric": "mean_pocketed_fraction",
+      "source_mode": "as_released",
+      "excluded": {
+        "deadline_unscored": 1,
+        "pending": 2
+      }
+    },
+    {
+      "task": "Billiards",
+      "condition": "harness_image",
+      "model": "claude-opus-5-5",
+      "score": 0.8500000000000001,
+      "display": "0.85",
+      "n": 2,
+      "planned": 6,
+      "passed": 0,
+      "failed": 2,
+      "metric": "mean_pocketed_fraction",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 4
+      }
+    },
+    {
+      "task": "Billiards",
+      "condition": "harness_image",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 0.55,
+      "display": "0.55",
+      "n": 4,
+      "planned": 6,
+      "passed": 0,
+      "failed": 4,
+      "metric": "mean_pocketed_fraction",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 2
+      }
+    },
+    {
+      "task": "Billiards",
+      "condition": "harness_image",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.6666666666666666,
+      "display": "0.67",
+      "n": 3,
+      "planned": 6,
+      "passed": 0,
+      "failed": 3,
+      "metric": "mean_pocketed_fraction",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 3
+      }
+    },
+    {
+      "task": "Billiards",
+      "condition": "harness_image_aimline_confirm",
+      "model": "claude-fable-5",
+      "score": 0.9,
+      "display": "0.90",
+      "n": 2,
+      "planned": 6,
+      "passed": 1,
+      "failed": 1,
+      "metric": "mean_pocketed_fraction",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 3,
+        "provider_content_filter_unscored": 1
+      }
+    },
+    {
+      "task": "Billiards",
+      "condition": "harness_image_aimline_confirm",
+      "model": "claude-opus-5-5",
+      "score": null,
+      "display": null,
+      "n": 0,
+      "planned": 6,
+      "passed": 0,
+      "failed": 0,
+      "metric": "mean_pocketed_fraction",
+      "source_mode": null,
+      "excluded": {
+        "pending": 5,
+        "provider_refusal_unscored": 1
+      }
+    },
+    {
+      "task": "Billiards",
+      "condition": "harness_image_aimline_confirm",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 0.6,
+      "display": "0.60",
+      "n": 1,
+      "planned": 6,
+      "passed": 0,
+      "failed": 1,
+      "metric": "mean_pocketed_fraction",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 5
+      }
+    },
+    {
+      "task": "Billiards",
+      "condition": "harness_image_aimline_confirm",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.7999999999999999,
+      "display": "0.80",
+      "n": 3,
+      "planned": 6,
+      "passed": 1,
+      "failed": 2,
+      "metric": "mean_pocketed_fraction",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 3
+      }
+    },
+    {
+      "task": "Billiards",
+      "condition": "harness_visiongroundtruth",
+      "model": "claude-fable-5",
+      "score": 0.4,
+      "display": "0.40",
+      "n": 1,
+      "planned": 6,
+      "passed": 0,
+      "failed": 1,
+      "metric": "mean_pocketed_fraction",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 5
+      }
+    },
+    {
+      "task": "Billiards",
+      "condition": "harness_visiongroundtruth",
+      "model": "claude-opus-5-5",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 1,
+      "planned": 6,
+      "passed": 1,
+      "failed": 0,
+      "metric": "mean_pocketed_fraction",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 5
+      }
+    },
+    {
+      "task": "Billiards",
+      "condition": "harness_visiongroundtruth",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 0.3666666666666667,
+      "display": "0.37",
+      "n": 3,
+      "planned": 6,
+      "passed": 0,
+      "failed": 3,
+      "metric": "mean_pocketed_fraction",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 3
+      }
+    },
+    {
+      "task": "Billiards",
+      "condition": "harness_visiongroundtruth",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.78,
+      "display": "0.78",
+      "n": 5,
+      "planned": 6,
+      "passed": 2,
+      "failed": 3,
+      "metric": "mean_pocketed_fraction",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 1
+      }
+    },
+    {
+      "task": "Billiards",
+      "condition": "harness_visionposition",
+      "model": "claude-fable-5",
+      "score": 0.7,
+      "display": "0.70",
+      "n": 1,
+      "planned": 6,
+      "passed": 0,
+      "failed": 1,
+      "metric": "mean_pocketed_fraction",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 5
+      }
+    },
+    {
+      "task": "Billiards",
+      "condition": "harness_visionposition",
+      "model": "claude-opus-5-5",
+      "score": 0.7,
+      "display": "0.70",
+      "n": 2,
+      "planned": 6,
+      "passed": 0,
+      "failed": 2,
+      "metric": "mean_pocketed_fraction",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 4
+      }
+    },
+    {
+      "task": "Billiards",
+      "condition": "harness_visionposition",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 0.7000000000000001,
+      "display": "0.70",
+      "n": 4,
+      "planned": 6,
+      "passed": 0,
+      "failed": 4,
+      "metric": "mean_pocketed_fraction",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 2
+      }
+    },
+    {
+      "task": "Billiards",
+      "condition": "harness_visionposition",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.7,
+      "display": "0.70",
+      "n": 5,
+      "planned": 6,
+      "passed": 1,
+      "failed": 4,
+      "metric": "mean_pocketed_fraction",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 1
+      }
+    },
+    {
+      "task": "BoxFold",
+      "condition": "C",
+      "model": "claude-fable-5",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 12,
+      "planned": 20,
+      "passed": 12,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 8
+      }
+    },
+    {
+      "task": "BoxFold",
+      "condition": "C",
+      "model": "claude-opus-5-5",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 20,
+      "planned": 20,
+      "passed": 20,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "BoxFold",
+      "condition": "C",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 20,
+      "planned": 20,
+      "passed": 20,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "BoxFold",
+      "condition": "C",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 20,
+      "planned": 20,
+      "passed": 20,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "BoxFold",
+      "condition": "S",
+      "model": "claude-fable-5",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 12,
+      "planned": 20,
+      "passed": 12,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 8
+      }
+    },
+    {
+      "task": "BoxFold",
+      "condition": "S",
+      "model": "claude-opus-5-5",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 20,
+      "planned": 20,
+      "passed": 20,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "BoxFold",
+      "condition": "S",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 20,
+      "planned": 20,
+      "passed": 20,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "BoxFold",
+      "condition": "S",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 20,
+      "planned": 20,
+      "passed": 20,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "BoxFold",
+      "condition": "V",
+      "model": "claude-fable-5",
+      "score": 0.2727272727272727,
+      "display": "0.27",
+      "n": 11,
+      "planned": 20,
+      "passed": 3,
+      "failed": 8,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "deadline_unscored": 2,
+        "pending": 7
+      }
+    },
+    {
+      "task": "BoxFold",
+      "condition": "V",
+      "model": "claude-opus-5-5",
+      "score": 0.95,
+      "display": "0.95",
+      "n": 20,
+      "planned": 20,
+      "passed": 19,
+      "failed": 1,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "BoxFold",
+      "condition": "V",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 0.95,
+      "display": "0.95",
+      "n": 20,
+      "planned": 20,
+      "passed": 19,
+      "failed": 1,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "BoxFold",
+      "condition": "V",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.9,
+      "display": "0.90",
+      "n": 20,
+      "planned": 20,
+      "passed": 18,
+      "failed": 2,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "CurvyBilliards",
+      "condition": "C",
+      "model": "claude-fable-5",
+      "score": 0.5,
+      "display": "0.50",
+      "n": 2,
+      "planned": 3,
+      "passed": 1,
+      "failed": 1,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "infrastructure_invalid": 1
+      }
+    },
+    {
+      "task": "CurvyBilliards",
+      "condition": "C",
+      "model": "claude-opus-5-5",
+      "score": 0.3333333333333333,
+      "display": "0.33",
+      "n": 3,
+      "planned": 3,
+      "passed": 1,
+      "failed": 2,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "CurvyBilliards",
+      "condition": "C",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 0.3333333333333333,
+      "display": "0.33",
+      "n": 3,
+      "planned": 3,
+      "passed": 1,
+      "failed": 2,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "CurvyBilliards",
+      "condition": "C",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.0,
+      "display": "0.00",
+      "n": 3,
+      "planned": 3,
+      "passed": 0,
+      "failed": 3,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "CurvyBilliards",
+      "condition": "S",
+      "model": "claude-fable-5",
+      "score": 0.0,
+      "display": "0.00",
+      "n": 3,
+      "planned": 3,
+      "passed": 0,
+      "failed": 3,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "CurvyBilliards",
+      "condition": "S",
+      "model": "claude-opus-5-5",
+      "score": 0.3333333333333333,
+      "display": "0.33",
+      "n": 3,
+      "planned": 3,
+      "passed": 1,
+      "failed": 2,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "CurvyBilliards",
+      "condition": "S",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 0.3333333333333333,
+      "display": "0.33",
+      "n": 3,
+      "planned": 3,
+      "passed": 1,
+      "failed": 2,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "CurvyBilliards",
+      "condition": "S",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.6666666666666666,
+      "display": "0.67",
+      "n": 3,
+      "planned": 3,
+      "passed": 2,
+      "failed": 1,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "CurvyBilliards",
+      "condition": "V",
+      "model": "claude-fable-5",
+      "score": 0.0,
+      "display": "0.00",
+      "n": 3,
+      "planned": 3,
+      "passed": 0,
+      "failed": 3,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "CurvyBilliards",
+      "condition": "V",
+      "model": "claude-opus-5-5",
+      "score": 0.3333333333333333,
+      "display": "0.33",
+      "n": 3,
+      "planned": 3,
+      "passed": 1,
+      "failed": 2,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "CurvyBilliards",
+      "condition": "V",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 0.0,
+      "display": "0.00",
+      "n": 3,
+      "planned": 3,
+      "passed": 0,
+      "failed": 3,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "CurvyBilliards",
+      "condition": "V",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.3333333333333333,
+      "display": "0.33",
+      "n": 3,
+      "planned": 3,
+      "passed": 1,
+      "failed": 2,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "DropToTarget",
+      "condition": "C",
+      "model": "claude-fable-5",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 3,
+      "planned": 3,
+      "passed": 3,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "patched_hf_fixture_alignment",
+      "excluded": {}
+    },
+    {
+      "task": "DropToTarget",
+      "condition": "C",
+      "model": "claude-opus-5-5",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 3,
+      "planned": 3,
+      "passed": 3,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "patched_hf_fixture_alignment",
+      "excluded": {}
+    },
+    {
+      "task": "DropToTarget",
+      "condition": "C",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 3,
+      "planned": 3,
+      "passed": 3,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "patched_hf_fixture_alignment",
+      "excluded": {}
+    },
+    {
+      "task": "DropToTarget",
+      "condition": "C",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 3,
+      "planned": 3,
+      "passed": 3,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "patched_hf_fixture_alignment",
+      "excluded": {}
+    },
+    {
+      "task": "DropToTarget",
+      "condition": "S",
+      "model": "claude-fable-5",
+      "score": 0.0,
+      "display": "0.00",
+      "n": 2,
+      "planned": 3,
+      "passed": 0,
+      "failed": 2,
+      "metric": "success_rate",
+      "source_mode": "patched_hf_fixture_alignment",
+      "excluded": {
+        "infrastructure_invalid": 1
+      }
+    },
+    {
+      "task": "DropToTarget",
+      "condition": "S",
+      "model": "claude-opus-5-5",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 3,
+      "planned": 3,
+      "passed": 3,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "patched_hf_fixture_alignment",
+      "excluded": {}
+    },
+    {
+      "task": "DropToTarget",
+      "condition": "S",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 3,
+      "planned": 3,
+      "passed": 3,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "patched_hf_fixture_alignment",
+      "excluded": {}
+    },
+    {
+      "task": "DropToTarget",
+      "condition": "S",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 3,
+      "planned": 3,
+      "passed": 3,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "patched_hf_fixture_alignment",
+      "excluded": {}
+    },
+    {
+      "task": "DropToTarget",
+      "condition": "V",
+      "model": "claude-fable-5",
+      "score": 0.6666666666666666,
+      "display": "0.67",
+      "n": 3,
+      "planned": 3,
+      "passed": 2,
+      "failed": 1,
+      "metric": "success_rate",
+      "source_mode": "patched_hf_fixture_alignment",
+      "excluded": {}
+    },
+    {
+      "task": "DropToTarget",
+      "condition": "V",
+      "model": "claude-opus-5-5",
+      "score": 0.0,
+      "display": "0.00",
+      "n": 3,
+      "planned": 3,
+      "passed": 0,
+      "failed": 3,
+      "metric": "success_rate",
+      "source_mode": "patched_hf_fixture_alignment",
+      "excluded": {}
+    },
+    {
+      "task": "DropToTarget",
+      "condition": "V",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 0.6666666666666666,
+      "display": "0.67",
+      "n": 3,
+      "planned": 3,
+      "passed": 2,
+      "failed": 1,
+      "metric": "success_rate",
+      "source_mode": "patched_hf_fixture_alignment",
+      "excluded": {}
+    },
+    {
+      "task": "DropToTarget",
+      "condition": "V",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.3333333333333333,
+      "display": "0.33",
+      "n": 3,
+      "planned": 3,
+      "passed": 1,
+      "failed": 2,
+      "metric": "success_rate",
+      "source_mode": "patched_hf_fixture_alignment",
+      "excluded": {}
+    },
+    {
+      "task": "LightWar",
+      "condition": "C",
+      "model": "claude-fable-5",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 6,
+      "planned": 10,
+      "passed": 6,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 2,
+        "recovered_awaiting_validation": 2
+      }
+    },
+    {
+      "task": "LightWar",
+      "condition": "C",
+      "model": "claude-opus-5-5",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 6,
+      "planned": 10,
+      "passed": 6,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "recovered_awaiting_validation": 4
+      }
+    },
+    {
+      "task": "LightWar",
+      "condition": "C",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 6,
+      "planned": 10,
+      "passed": 6,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 1,
+        "recovered_awaiting_validation": 3
+      }
+    },
+    {
+      "task": "LightWar",
+      "condition": "C",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 7,
+      "planned": 10,
+      "passed": 7,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "recovered_awaiting_validation": 3
+      }
+    },
+    {
+      "task": "LightWar",
+      "condition": "S",
+      "model": "claude-fable-5",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 5,
+      "planned": 10,
+      "passed": 5,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 2,
+        "recovered_awaiting_validation": 3
+      }
+    },
+    {
+      "task": "LightWar",
+      "condition": "S",
+      "model": "claude-opus-5-5",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 6,
+      "planned": 10,
+      "passed": 6,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "recovered_awaiting_validation": 4
+      }
+    },
+    {
+      "task": "LightWar",
+      "condition": "S",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 5,
+      "planned": 10,
+      "passed": 5,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 2,
+        "recovered_awaiting_validation": 3
+      }
+    },
+    {
+      "task": "LightWar",
+      "condition": "S",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 6,
+      "planned": 10,
+      "passed": 6,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "recovered_awaiting_validation": 4
+      }
+    },
+    {
+      "task": "LightWar",
+      "condition": "V",
+      "model": "claude-fable-5",
+      "score": 0.0,
+      "display": "0.00",
+      "n": 5,
+      "planned": 10,
+      "passed": 0,
+      "failed": 5,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 2,
+        "recovered_awaiting_validation": 3
+      }
+    },
+    {
+      "task": "LightWar",
+      "condition": "V",
+      "model": "claude-opus-5-5",
+      "score": 0.6666666666666666,
+      "display": "0.67",
+      "n": 6,
+      "planned": 10,
+      "passed": 4,
+      "failed": 2,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 1,
+        "recovered_awaiting_validation": 3
+      }
+    },
+    {
+      "task": "LightWar",
+      "condition": "V",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 0.0,
+      "display": "0.00",
+      "n": 5,
+      "planned": 10,
+      "passed": 0,
+      "failed": 5,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 2,
+        "recovered_awaiting_validation": 3
+      }
+    },
+    {
+      "task": "LightWar",
+      "condition": "V",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.0,
+      "display": "0.00",
+      "n": 6,
+      "planned": 10,
+      "passed": 0,
+      "failed": 6,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "recovered_awaiting_validation": 4
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "pr_bf",
+      "model": "claude-fable-5",
+      "score": 0.8,
+      "display": "0.80",
+      "n": 5,
+      "planned": 15,
+      "passed": 4,
+      "failed": 1,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 10
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "pr_bf",
+      "model": "claude-opus-5-5",
+      "score": 0.8,
+      "display": "0.80",
+      "n": 5,
+      "planned": 15,
+      "passed": 4,
+      "failed": 1,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 9,
+        "recovered_awaiting_validation": 1
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "pr_bf",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 0.8,
+      "display": "0.80",
+      "n": 5,
+      "planned": 15,
+      "passed": 4,
+      "failed": 1,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 9,
+        "recovered_awaiting_validation": 1
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "pr_bf",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.6666666666666666,
+      "display": "0.67",
+      "n": 6,
+      "planned": 15,
+      "passed": 4,
+      "failed": 2,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 9
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "pr_sa",
+      "model": "claude-fable-5",
+      "score": 0.75,
+      "display": "0.75",
+      "n": 4,
+      "planned": 15,
+      "passed": 3,
+      "failed": 1,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 9,
+        "recovered_awaiting_validation": 2
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "pr_sa",
+      "model": "claude-opus-5-5",
+      "score": 0.75,
+      "display": "0.75",
+      "n": 4,
+      "planned": 15,
+      "passed": 3,
+      "failed": 1,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 8,
+        "provider_refusal_unscored": 3
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "pr_sa",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 0.8571428571428571,
+      "display": "0.86",
+      "n": 7,
+      "planned": 15,
+      "passed": 6,
+      "failed": 1,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 8
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "pr_sa",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.8571428571428571,
+      "display": "0.86",
+      "n": 7,
+      "planned": 15,
+      "passed": 6,
+      "failed": 1,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 8
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "pv_bf",
+      "model": "claude-fable-5",
+      "score": 0.6666666666666666,
+      "display": "0.67",
+      "n": 6,
+      "planned": 15,
+      "passed": 4,
+      "failed": 2,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 9
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "pv_bf",
+      "model": "claude-opus-5-5",
+      "score": 0.6666666666666666,
+      "display": "0.67",
+      "n": 6,
+      "planned": 15,
+      "passed": 4,
+      "failed": 2,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 9
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "pv_bf",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 5,
+      "planned": 15,
+      "passed": 5,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 10
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "pv_bf",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.8,
+      "display": "0.80",
+      "n": 5,
+      "planned": 15,
+      "passed": 4,
+      "failed": 1,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 9,
+        "recovered_awaiting_validation": 1
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "v_bf",
+      "model": "claude-fable-5",
+      "score": 0.6,
+      "display": "0.60",
+      "n": 5,
+      "planned": 15,
+      "passed": 3,
+      "failed": 2,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "deadline_unscored": 1,
+        "pending": 9
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "v_bf",
+      "model": "claude-opus-5-5",
+      "score": 0.4,
+      "display": "0.40",
+      "n": 5,
+      "planned": 15,
+      "passed": 2,
+      "failed": 3,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 9,
+        "recovered_awaiting_validation": 1
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "v_bf",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 0.5,
+      "display": "0.50",
+      "n": 4,
+      "planned": 15,
+      "passed": 2,
+      "failed": 2,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 9,
+        "recovered_awaiting_validation": 2
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "v_bf",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.4,
+      "display": "0.40",
+      "n": 5,
+      "planned": 15,
+      "passed": 2,
+      "failed": 3,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 10
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "v_sa",
+      "model": "claude-fable-5",
+      "score": 0.0,
+      "display": "0.00",
+      "n": 4,
+      "planned": 15,
+      "passed": 0,
+      "failed": 4,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "deadline_unscored": 1,
+        "pending": 9,
+        "recovered_awaiting_validation": 1
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "v_sa",
+      "model": "claude-opus-5-5",
+      "score": 0.0,
+      "display": "0.00",
+      "n": 4,
+      "planned": 15,
+      "passed": 0,
+      "failed": 4,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 10,
+        "provider_refusal_unscored": 1
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "v_sa",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 0.0,
+      "display": "0.00",
+      "n": 6,
+      "planned": 15,
+      "passed": 0,
+      "failed": 6,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 9
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "v_sa",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.0,
+      "display": "0.00",
+      "n": 6,
+      "planned": 15,
+      "passed": 0,
+      "failed": 6,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 9
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "vp_bf",
+      "model": "claude-fable-5",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 6,
+      "planned": 15,
+      "passed": 6,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 9
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "vp_bf",
+      "model": "claude-opus-5-5",
+      "score": 0.7142857142857143,
+      "display": "0.71",
+      "n": 7,
+      "planned": 15,
+      "passed": 5,
+      "failed": 2,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 8
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "vp_bf",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 0.8,
+      "display": "0.80",
+      "n": 5,
+      "planned": 15,
+      "passed": 4,
+      "failed": 1,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 10
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "vp_bf",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 4,
+      "planned": 15,
+      "passed": 4,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 10,
+        "recovered_awaiting_validation": 1
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "vp_sa",
+      "model": "claude-fable-5",
+      "score": 0.0,
+      "display": "0.00",
+      "n": 5,
+      "planned": 15,
+      "passed": 0,
+      "failed": 5,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 10
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "vp_sa",
+      "model": "claude-opus-5-5",
+      "score": 0.4,
+      "display": "0.40",
+      "n": 5,
+      "planned": 15,
+      "passed": 2,
+      "failed": 3,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 9,
+        "recovered_awaiting_validation": 1
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "vp_sa",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 0.5,
+      "display": "0.50",
+      "n": 4,
+      "planned": 15,
+      "passed": 2,
+      "failed": 2,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 10,
+        "recovered_awaiting_validation": 1
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "vp_sa",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.4,
+      "display": "0.40",
+      "n": 5,
+      "planned": 15,
+      "passed": 2,
+      "failed": 3,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 10
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "vrp_bf",
+      "model": "claude-fable-5",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 4,
+      "planned": 15,
+      "passed": 4,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 10,
+        "recovered_awaiting_validation": 1
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "vrp_bf",
+      "model": "claude-opus-5-5",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 5,
+      "planned": 15,
+      "passed": 5,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 10
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "vrp_bf",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 5,
+      "planned": 15,
+      "passed": 5,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 10
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "vrp_bf",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.8571428571428571,
+      "display": "0.86",
+      "n": 7,
+      "planned": 15,
+      "passed": 6,
+      "failed": 1,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 8
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "vrp_sa",
+      "model": "claude-fable-5",
+      "score": 0.6666666666666666,
+      "display": "0.67",
+      "n": 6,
+      "planned": 15,
+      "passed": 4,
+      "failed": 2,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 9
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "vrp_sa",
+      "model": "claude-opus-5-5",
+      "score": 0.5,
+      "display": "0.50",
+      "n": 6,
+      "planned": 15,
+      "passed": 3,
+      "failed": 3,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 9
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "vrp_sa",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 0.8,
+      "display": "0.80",
+      "n": 5,
+      "planned": 15,
+      "passed": 4,
+      "failed": 1,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 10
+      }
+    },
+    {
+      "task": "MazeNavFPS",
+      "condition": "vrp_sa",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 4,
+      "planned": 15,
+      "passed": 4,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 9,
+        "recovered_awaiting_validation": 2
+      }
+    },
+    {
+      "task": "MovingShooter",
+      "condition": "C",
+      "model": "claude-fable-5",
+      "score": 0.875,
+      "display": "0.88",
+      "n": 8,
+      "planned": 20,
+      "passed": 7,
+      "failed": 1,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 12
+      }
+    },
+    {
+      "task": "MovingShooter",
+      "condition": "C",
+      "model": "claude-opus-5-5",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 6,
+      "planned": 20,
+      "passed": 6,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 13,
+        "recovered_awaiting_validation": 1
+      }
+    },
+    {
+      "task": "MovingShooter",
+      "condition": "C",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 8,
+      "planned": 20,
+      "passed": 8,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 8,
+        "recovered_awaiting_validation": 4
+      }
+    },
+    {
+      "task": "MovingShooter",
+      "condition": "C",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 9,
+      "planned": 20,
+      "passed": 9,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 11
+      }
+    },
+    {
+      "task": "MovingShooter",
+      "condition": "S",
+      "model": "claude-fable-5",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 8,
+      "planned": 20,
+      "passed": 8,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 12
+      }
+    },
+    {
+      "task": "MovingShooter",
+      "condition": "S",
+      "model": "claude-opus-5-5",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 5,
+      "planned": 20,
+      "passed": 5,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 13,
+        "recovered_awaiting_validation": 2
+      }
+    },
+    {
+      "task": "MovingShooter",
+      "condition": "S",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 8,
+      "planned": 20,
+      "passed": 8,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 9,
+        "recovered_awaiting_validation": 3
+      }
+    },
+    {
+      "task": "MovingShooter",
+      "condition": "S",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 9,
+      "planned": 20,
+      "passed": 9,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 11
+      }
+    },
+    {
+      "task": "MovingShooter",
+      "condition": "V",
+      "model": "claude-fable-5",
+      "score": 0.14285714285714285,
+      "display": "0.14",
+      "n": 7,
+      "planned": 20,
+      "passed": 1,
+      "failed": 6,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 13
+      }
+    },
+    {
+      "task": "MovingShooter",
+      "condition": "V",
+      "model": "claude-opus-5-5",
+      "score": 0.0,
+      "display": "0.00",
+      "n": 5,
+      "planned": 20,
+      "passed": 0,
+      "failed": 5,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 14,
+        "recovered_awaiting_validation": 1
+      }
+    },
+    {
+      "task": "MovingShooter",
+      "condition": "V",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 0.0,
+      "display": "0.00",
+      "n": 8,
+      "planned": 20,
+      "passed": 0,
+      "failed": 8,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 9,
+        "recovered_awaiting_validation": 3
+      }
+    },
+    {
+      "task": "MovingShooter",
+      "condition": "V",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.0,
+      "display": "0.00",
+      "n": 9,
+      "planned": 20,
+      "passed": 0,
+      "failed": 9,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 11
+      }
+    },
+    {
+      "task": "ObjectGrounding",
+      "condition": "grid_C",
+      "model": "claude-fable-5",
+      "score": 0.68,
+      "display": "0.68",
+      "n": 25,
+      "planned": 30,
+      "passed": 17,
+      "failed": 8,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 5
+      }
+    },
+    {
+      "task": "ObjectGrounding",
+      "condition": "grid_C",
+      "model": "claude-opus-5-5",
+      "score": 0.8620689655172413,
+      "display": "0.86",
+      "n": 29,
+      "planned": 30,
+      "passed": 25,
+      "failed": 4,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 1
+      }
+    },
+    {
+      "task": "ObjectGrounding",
+      "condition": "grid_C",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 0.8,
+      "display": "0.80",
+      "n": 25,
+      "planned": 30,
+      "passed": 20,
+      "failed": 5,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 5
+      }
+    },
+    {
+      "task": "ObjectGrounding",
+      "condition": "grid_C",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.8,
+      "display": "0.80",
+      "n": 30,
+      "planned": 30,
+      "passed": 24,
+      "failed": 6,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "ObjectGrounding",
+      "condition": "grid_V",
+      "model": "claude-fable-5",
+      "score": 0.76,
+      "display": "0.76",
+      "n": 25,
+      "planned": 30,
+      "passed": 19,
+      "failed": 6,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 5
+      }
+    },
+    {
+      "task": "ObjectGrounding",
+      "condition": "grid_V",
+      "model": "claude-opus-5-5",
+      "score": 0.8620689655172413,
+      "display": "0.86",
+      "n": 29,
+      "planned": 30,
+      "passed": 25,
+      "failed": 4,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 1
+      }
+    },
+    {
+      "task": "ObjectGrounding",
+      "condition": "grid_V",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 0.8,
+      "display": "0.80",
+      "n": 25,
+      "planned": 30,
+      "passed": 20,
+      "failed": 5,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 5
+      }
+    },
+    {
+      "task": "ObjectGrounding",
+      "condition": "grid_V",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.7666666666666667,
+      "display": "0.77",
+      "n": 30,
+      "planned": 30,
+      "passed": 23,
+      "failed": 7,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "ObjectGrounding",
+      "condition": "single_C",
+      "model": "claude-fable-5",
+      "score": 0.72,
+      "display": "0.72",
+      "n": 25,
+      "planned": 30,
+      "passed": 18,
+      "failed": 7,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 5
+      }
+    },
+    {
+      "task": "ObjectGrounding",
+      "condition": "single_C",
+      "model": "claude-opus-5-5",
+      "score": 0.8666666666666667,
+      "display": "0.87",
+      "n": 30,
+      "planned": 30,
+      "passed": 26,
+      "failed": 4,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "ObjectGrounding",
+      "condition": "single_C",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 0.7083333333333334,
+      "display": "0.71",
+      "n": 24,
+      "planned": 30,
+      "passed": 17,
+      "failed": 7,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 6
+      }
+    },
+    {
+      "task": "ObjectGrounding",
+      "condition": "single_C",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.7586206896551724,
+      "display": "0.76",
+      "n": 29,
+      "planned": 30,
+      "passed": 22,
+      "failed": 7,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 1
+      }
+    },
+    {
+      "task": "ObjectGrounding",
+      "condition": "single_V",
+      "model": "claude-fable-5",
+      "score": 0.8333333333333334,
+      "display": "0.83",
+      "n": 24,
+      "planned": 30,
+      "passed": 20,
+      "failed": 4,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 6
+      }
+    },
+    {
+      "task": "ObjectGrounding",
+      "condition": "single_V",
+      "model": "claude-opus-5-5",
+      "score": 0.8620689655172413,
+      "display": "0.86",
+      "n": 29,
+      "planned": 30,
+      "passed": 25,
+      "failed": 4,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 1
+      }
+    },
+    {
+      "task": "ObjectGrounding",
+      "condition": "single_V",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 0.625,
+      "display": "0.62",
+      "n": 24,
+      "planned": 30,
+      "passed": 15,
+      "failed": 9,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 6
+      }
+    },
+    {
+      "task": "ObjectGrounding",
+      "condition": "single_V",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.7241379310344828,
+      "display": "0.72",
+      "n": 29,
+      "planned": 30,
+      "passed": 21,
+      "failed": 8,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "pending": 1
+      }
+    },
+    {
+      "task": "PlaceOnBottom",
+      "condition": "C",
+      "model": "claude-fable-5",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 20,
+      "planned": 20,
+      "passed": 20,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "PlaceOnBottom",
+      "condition": "C",
+      "model": "claude-opus-5-5",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 20,
+      "planned": 20,
+      "passed": 20,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "PlaceOnBottom",
+      "condition": "C",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 20,
+      "planned": 20,
+      "passed": 20,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "PlaceOnBottom",
+      "condition": "C",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 20,
+      "planned": 20,
+      "passed": 20,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "PlaceOnBottom",
+      "condition": "S",
+      "model": "claude-fable-5",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 20,
+      "planned": 20,
+      "passed": 20,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "PlaceOnBottom",
+      "condition": "S",
+      "model": "claude-opus-5-5",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 20,
+      "planned": 20,
+      "passed": 20,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "PlaceOnBottom",
+      "condition": "S",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 20,
+      "planned": 20,
+      "passed": 20,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "PlaceOnBottom",
+      "condition": "S",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 20,
+      "planned": 20,
+      "passed": 20,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "PlaceOnBottom",
+      "condition": "V",
+      "model": "claude-fable-5",
+      "score": 0.5,
+      "display": "0.50",
+      "n": 20,
+      "planned": 20,
+      "passed": 10,
+      "failed": 10,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "PlaceOnBottom",
+      "condition": "V",
+      "model": "claude-opus-5-5",
+      "score": 0.95,
+      "display": "0.95",
+      "n": 20,
+      "planned": 20,
+      "passed": 19,
+      "failed": 1,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "PlaceOnBottom",
+      "condition": "V",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 20,
+      "planned": 20,
+      "passed": 20,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "PlaceOnBottom",
+      "condition": "V",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 20,
+      "planned": 20,
+      "passed": 20,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "SceneGrounding",
+      "condition": "teleport",
+      "model": "claude-fable-5",
+      "score": 0.7142857142857143,
+      "display": "0.71",
+      "n": 7,
+      "planned": 10,
+      "passed": 5,
+      "failed": 2,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "recovered_awaiting_validation": 3
+      }
+    },
+    {
+      "task": "SceneGrounding",
+      "condition": "teleport",
+      "model": "claude-opus-5-5",
+      "score": 0.5714285714285714,
+      "display": "0.57",
+      "n": 7,
+      "planned": 10,
+      "passed": 4,
+      "failed": 3,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "recovered_awaiting_validation": 3
+      }
+    },
+    {
+      "task": "SceneGrounding",
+      "condition": "teleport",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 0.875,
+      "display": "0.88",
+      "n": 8,
+      "planned": 10,
+      "passed": 7,
+      "failed": 1,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "recovered_awaiting_validation": 2
+      }
+    },
+    {
+      "task": "SceneGrounding",
+      "condition": "teleport",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.7142857142857143,
+      "display": "0.71",
+      "n": 7,
+      "planned": 10,
+      "passed": 5,
+      "failed": 2,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "recovered_awaiting_validation": 3
+      }
+    },
+    {
+      "task": "SceneGrounding",
+      "condition": "walk",
+      "model": "claude-fable-5",
+      "score": 0.14285714285714285,
+      "display": "0.14",
+      "n": 7,
+      "planned": 10,
+      "passed": 1,
+      "failed": 6,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "recovered_awaiting_validation": 3
+      }
+    },
+    {
+      "task": "SceneGrounding",
+      "condition": "walk",
+      "model": "claude-opus-5-5",
+      "score": 0.16666666666666666,
+      "display": "0.17",
+      "n": 6,
+      "planned": 10,
+      "passed": 1,
+      "failed": 5,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "recovered_awaiting_validation": 4
+      }
+    },
+    {
+      "task": "SceneGrounding",
+      "condition": "walk",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 0.2857142857142857,
+      "display": "0.29",
+      "n": 7,
+      "planned": 10,
+      "passed": 2,
+      "failed": 5,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "recovered_awaiting_validation": 3
+      }
+    },
+    {
+      "task": "SceneGrounding",
+      "condition": "walk",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.16666666666666666,
+      "display": "0.17",
+      "n": 6,
+      "planned": 10,
+      "passed": 1,
+      "failed": 5,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {
+        "recovered_awaiting_validation": 4
+      }
+    },
+    {
+      "task": "TunnelNav3D",
+      "condition": "af",
+      "model": "claude-fable-5",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 1,
+      "planned": 1,
+      "passed": 1,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "TunnelNav3D",
+      "condition": "af",
+      "model": "claude-opus-5-5",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 1,
+      "planned": 1,
+      "passed": 1,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "TunnelNav3D",
+      "condition": "af",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 1,
+      "planned": 1,
+      "passed": 1,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "TunnelNav3D",
+      "condition": "af",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 1,
+      "planned": 1,
+      "passed": 1,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "TunnelNav3D",
+      "condition": "vp_bf",
+      "model": "claude-fable-5",
+      "score": 0.0,
+      "display": "0.00",
+      "n": 1,
+      "planned": 1,
+      "passed": 0,
+      "failed": 1,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "TunnelNav3D",
+      "condition": "vp_bf",
+      "model": "claude-opus-5-5",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 1,
+      "planned": 1,
+      "passed": 1,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "TunnelNav3D",
+      "condition": "vp_bf",
+      "model": "gpt-6-astra-2026-09-03",
+      "score": 1.0,
+      "display": "1.00",
+      "n": 1,
+      "planned": 1,
+      "passed": 1,
+      "failed": 0,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    },
+    {
+      "task": "TunnelNav3D",
+      "condition": "vp_bf",
+      "model": "gpt-6.1-sol-2026-09-29",
+      "score": 0.0,
+      "display": "0.00",
+      "n": 1,
+      "planned": 1,
+      "passed": 0,
+      "failed": 1,
+      "metric": "success_rate",
+      "source_mode": "as_released",
+      "excluded": {}
+    }
+  ]
+}

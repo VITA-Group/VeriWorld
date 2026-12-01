@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore VeriWorld's November 2026 frontier evaluation by task, input condition, model version and valid sample count.">
+  <title>Frontier model results · VeriWorld</title>
+  <link rel="icon" href="assets/project-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/project.css">
+  <link rel="stylesheet" href="css/results.css">
+  <script type="module" src="js/results.js"></script>
+</head>
+<body class="results-page">
+  <a class="results-skip" href="#results-main">Skip to results</a>
+  <header class="mast">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="index.html"><span class="cube" aria-hidden="true"></span>VeriWorld</a>
+      <div class="navlinks">
+        <a href="results.html" aria-current="page">Results</a>
+        <a href="index.html#gallery">Task gallery</a>
+        <a href="index.html#paper">Paper</a>
+      </div>
+    </nav>
+  </header>
+  <main id="results-main" class="wrap results-main">
+    <header class="results-intro">
+      <p class="results-date">Evaluation snapshot <span aria-hidden="true">/</span> <time datetime="2026-11-03">November 3, 2026</time></p>
+      <div class="results-title-row">
+        <h1>Frontier model results</h1>
+        <a class="results-download" href="data/frontier-snapshot.json" download="veriworld-frontier-2026-11-03.json">Download JSON</a>
+      </div>
+      <p>Four models across 11 executable tasks. Each score averages all valid independent cases for its model and condition.</p>
+    </header>
+
+    <section class="results-browser" aria-label="Evaluation results">
+      <form class="results-filters" id="filters" aria-label="Filter results">
+        <label class="results-filter">Task
+          <span class="results-select"><select id="task" name="task" disabled><option value="">All tasks</option></select></span>
+        </label>
+        <label class="results-filter">Condition
+          <span class="results-select"><select id="condition" name="condition" disabled><option value="">All conditions</option></select></span>
+        </label>
+        <label class="results-coverage"><input id="coverage" type="checkbox" disabled> Show coverage details</label>
+      </form>
+      <p class="results-count" id="count" role="status" aria-live="polite">Loading evaluation data…</p>
+      <div id="results-tables"></div>
+      <noscript><p>Enable JavaScript to filter the tables, or download the complete JSON snapshot above.</p></noscript>
+    </section>
+
+    <section class="results-methods" id="scoring" aria-labelledby="methods-title">
+      <h2 id="methods-title">Reading the results</h2>
+      <div class="results-notes">
+        <div>
+          <h3>Scores and sample sizes</h3>
+          <p>Each cell shows a score and its number of independent cases (<i>n</i>). Billiards measures the mean fraction of target balls pocketed. All other tasks report success rate. A dash means that no cases qualified for scoring.</p>
+          <p>Valid failures count. Each model uses every eligible case in its own condition, so sample sizes can differ. The earliest eligible full-budget run counts once for each initialization.</p>
+        </div>
+        <div>
+          <h3>Evaluation coverage</h3>
+          <p>The November 3 freeze contained 2,180 planned jobs. Of these, 1,430 independent cases qualified for scoring, with 1,078 passes and 352 failures. At the freeze, 624 jobs were pending.</p>
+          <p>Evidence for 106 runs was recovered on November 26 and awaits scientific validation. Thirteen repeat the same tunnel geometry. At most 93 independent cases could be added after validation.</p>
+        </div>
+      </div>
+      <details class="results-versions" id="model-versions">
+        <summary>Model versions and source</summary>
+        <div id="version-list"></div>
+        <p>The base code revision is <code>789103cd64c556febd6937809dddac99fd686064</code>. DropToTarget uses a local fixture-alignment patch. The downloadable snapshot includes the source checksums and each cell’s exclusion counts.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="results-footer"><div class="wrap"><a href="index.html">VeriWorld project page</a><a href="#results-main">Back to top</a></div></footer>
+</body>
+</html>

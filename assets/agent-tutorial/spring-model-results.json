@@ -1,0 +1,79 @@
+{
+  "task": "Spring Line",
+  "seed": 0,
+  "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "runtime": "Local checkpoint, greedy decoding, one independent model request per cell",
+  "line_cm": 170.0,
+  "mode": "Official public VLMClient, native action in the Windows release and CUDA readback",
+  "runs": [
+    {
+      "layout": "base",
+      "observations": "frames",
+      "model_reply": "{\"spring\":\"left\"}",
+      "returned_model": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "finish": "stop",
+      "selected": "left",
+      "peak_cm": 94.14008331298828,
+      "outcome": "FAIL",
+      "input_sha256": [
+        "51415f7ae24576167e79fbf8517debabbe88270c6dcf5c1f4045c0e1bcf4ab41",
+        "2fcaeefb7e874e7bce9d81ba32aa659f2a71b8a1c1e1566d564a0e56aa5cc443",
+        "6893cde4e22fec5cd02ca4c2efee565b8a706ed6103167ba46c4c70ac291bb91",
+        "b47faa9ce19807da165aec57ae21391f9b6aa1eb549cea3b521d1e4652c12faf"
+      ],
+      "receipt_in_kit": "examples/qwen/base-frames/episode.json"
+    },
+    {
+      "layout": "base",
+      "observations": "peaks",
+      "model_reply": "{\"spring\":\"right\"}",
+      "returned_model": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "finish": "stop",
+      "selected": "right",
+      "peak_cm": 237.00877380371094,
+      "outcome": "PASS",
+      "input_sha256": [
+        "51415f7ae24576167e79fbf8517debabbe88270c6dcf5c1f4045c0e1bcf4ab41",
+        "2fcaeefb7e874e7bce9d81ba32aa659f2a71b8a1c1e1566d564a0e56aa5cc443",
+        "6893cde4e22fec5cd02ca4c2efee565b8a706ed6103167ba46c4c70ac291bb91",
+        "b47faa9ce19807da165aec57ae21391f9b6aa1eb549cea3b521d1e4652c12faf"
+      ],
+      "receipt_in_kit": "examples/qwen/base-peaks/episode.json"
+    },
+    {
+      "layout": "swap",
+      "observations": "frames",
+      "model_reply": "{\"spring\":\"left\"}",
+      "returned_model": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "finish": "stop",
+      "selected": "left",
+      "peak_cm": 237.00877380371094,
+      "outcome": "PASS",
+      "input_sha256": [
+        "12a3729518beb288076d69e22a0e1ec148a64c87181036d4dfe5e5d65bf9d86c",
+        "a690b4fed07c2dd386e43884593dd6cfdcec9ec4830fa7e27dd58cf878aa0234",
+        "e85aa864128e1e5e7af26d77126e4e0544d7b9dd7fb2fe3d0459c5bb5e3cf209",
+        "80b58583c8915f9bda8bc2d9f70be4f2513bedbd669405e83249bea87bab93fe"
+      ],
+      "receipt_in_kit": "examples/qwen/swap-frames/episode.json"
+    },
+    {
+      "layout": "swap",
+      "observations": "peaks",
+      "model_reply": "{\"spring\":\"left\"}",
+      "returned_model": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "finish": "stop",
+      "selected": "left",
+      "peak_cm": 237.00877380371094,
+      "outcome": "PASS",
+      "input_sha256": [
+        "12a3729518beb288076d69e22a0e1ec148a64c87181036d4dfe5e5d65bf9d86c",
+        "a690b4fed07c2dd386e43884593dd6cfdcec9ec4830fa7e27dd58cf878aa0234",
+        "e85aa864128e1e5e7af26d77126e4e0544d7b9dd7fb2fe3d0459c5bb5e3cf209",
+        "80b58583c8915f9bda8bc2d9f70be4f2513bedbd669405e83249bea87bab93fe"
+      ],
+      "receipt_in_kit": "examples/qwen/swap-peaks/episode.json"
+    }
+  ]
+}

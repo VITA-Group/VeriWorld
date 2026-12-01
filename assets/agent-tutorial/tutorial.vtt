@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.527
+Which spring can bounce its ball above the gold line? Build an Unreal test for VLMs with three springs and three identical balls.
+
+00:00:08.857 --> 00:00:17.395
+Watch left, center and right. The test releases all three balls together. On this layout, only the ball on the right clears the line.
+
+00:00:17.725 --> 00:00:26.658
+Now choose one spring to launch again. In these scripted runs, the right ball crosses the line and passes. The left ball falls short.
+
+00:00:26.988 --> 00:00:36.675
+Clone the source, download and extract the Windows runtime, and install the requirements. Give your coding agent both paths and the tutorial kit.
+
+00:00:37.005 --> 00:00:45.706
+Ask your coding agent for three springs, a trial bounce, and one choice. Have Unreal check whether the chosen ball’s center crosses the line.
+
+00:00:46.036 --> 00:00:55.608
+Now ask the agent to swap the strongest spring from right to left. Keep the camera and gold line fixed, then run the test again.
+
+00:00:55.938 --> 00:01:04.116
+Set your model name and endpoint in the release config. Keep the key in your environment. Run the spring loop with the frames harness.
+
+00:01:04.446 --> 00:01:13.193
+The model saw these four frames and chose left. Unreal launched that ball. It reached ninety-four centimeters and missed the gold line.
+
+00:01:13.523 --> 00:01:22.607
+Replay exactly those four frames with one change. Add the three measured peak heights. Keep the model, layout and scoring rule fixed.
+
+00:01:22.937 --> 00:01:32.242
+With the height clue, the model chose right and passed. After the strong spring moved to the left, it chose left and passed in both conditions.
+
+00:01:32.572 --> 00:01:41.005
+The numbers helped on the original layout. To test whether the model favors the left side, move the strong spring to the center and repeat.

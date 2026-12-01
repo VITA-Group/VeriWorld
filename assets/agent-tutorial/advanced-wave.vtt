@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.527
+Build an Unreal Test for VLMs. Can a vision-language model tune two wave sources to raise a crest at the buoy?
+
+00:00:08.857 --> 00:00:17.511
+Clone the source. Its downloader verifies the archive. Extract it, install the Python requirements, and give the coding agent both paths.
+
+00:00:17.841 --> 00:00:27.227
+Ask for an objective, legal controls, and an independent verifier. Tide Gates scores a phase action using a wave field on the GPU.
+
+00:00:27.557 --> 00:00:39.485
+The release compiles the wave shader in Unreal. The task accepts a phase in ninety-degree steps. Read back the normalized crest at the buoy. A value of 0.84 or higher passes.
+
+00:00:39.815 --> 00:00:50.095
+Make both sources adjustable, allow two inputs, and shift the buoy 54 cm. Recompute the reference sequence and run the verifier again.
+
+00:00:50.425 --> 00:01:02.736
+On seed zero, the original reference reaches 0.95. With both sources adjustable, the new reference reaches 0.96. Both native runs clear the same threshold.
+
+00:01:03.066 --> 00:01:12.719
+Set your provider endpoint and expected model identifier. Keep the API key in your environment. Test the reference controller before a live request.
+
+00:01:13.049 --> 00:01:23.421
+Each turn supplies a fresh observation, parses an action, and applies it in Unreal. Swap in your configured model to collect actual model responses.
+
+00:01:23.751 --> 00:01:36.562
+The reference controller sets the left source to one hundred eighty degrees, then the right to zero. The crest reaches 0.96 and passes. The contrast controller finishes below threshold and fails.
+
+00:01:36.892 --> 00:01:48.612
+If a model misses the target, it may have misread the wave. Ask the coding agent to expose one gauge. Run the same model again on the same seeds, with the same budget and verifier.
+
+00:01:48.941 --> 00:02:01.137
+In a recorded benchmark case, Claude Fable Five failed with anonymous geometry and passed with color and shape labels. Separate color-only and shape-only reruns could distinguish the two explanations.
+
+00:02:01.467 --> 00:02:10.353
+Check that the failure was valid. If the gauge helps, repeat on other seeds. If it does not, test planning or action selection separately.

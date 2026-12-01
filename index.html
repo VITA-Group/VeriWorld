@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f8fc">
+  <title>VeriWorld · Spatial reasoning in verifiable 3D environments</title>
+  <meta name="description" content="Explore eleven 3D task demonstrations and compare four frontier models on VeriWorld, a verifiable benchmark for spatial reasoning.">
+  <meta property="og:title" content="VeriWorld · A verifiable benchmark for spatial reasoning">
+  <meta property="og:description" content="Eleven 3D tasks, in-engine demonstrations, and frontier model results by task and input condition.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/task-media/scene-grounding.webp">
+  <link rel="icon" href="assets/project-icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/type/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/project.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script type="module" src="js/home.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast">
+  <nav class="wrap nav" aria-label="Main navigation">
+    <a class="brand" href="index.html" aria-current="page"><span class="cube" aria-hidden="true"></span>VeriWorld</a>
+    <div class="navlinks"><a href="results.html">Results</a><a href="#gallery">Task gallery</a><a href="#paper">Paper</a></div>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="project-title">
+    <div class="wrap hero-layout">
+      <div class="intro">
+        <div class="venue"><span>NeurIPS 2026</span><span>Evaluations and Datasets Track</span></div>
+        <h1 id="project-title">A Verifiable Visual <em>SWE-Bench</em> for Spatial Reasoning in 3D Environments</h1>
+        <p class="lede">Across 11 tasks, models act on images, symbolic state, or both. Each task has an executable verifier that scores the outcome.</p>
+        <div class="resource-links">
+          <a class="button primary" href="https://arxiv.org/abs/2611.30226"><span class="ico i-paper" aria-hidden="true"></span>Paper</a>
+          <a class="button" href="https://github.com/VITA-Group/VeriWorld"><span class="ico i-code" aria-hidden="true"></span>Code</a>
+          <a class="button" href="https://huggingface.co/datasets/yanyanzheng96/VeriWorld"><span class="ico i-data" aria-hidden="true"></span>Dataset</a>
+          <a class="button" href="workshop.html"><span class="ico i-create" aria-hidden="true"></span>Build an Unreal Test for VLMs</a>
+        </div>
+      </div>
+      <div class="viewer" aria-label="Player for all eleven task demonstrations">
+        <div class="screen">
+          <video id="hero-video" src="assets/task-media/scene-grounding.mp4" poster="assets/task-media/scene-grounding.webp" muted playsinline preload="metadata" aria-label="Scripted camera tour of a furnished living room"></video>
+          <div class="film-tag"><span class="film-icon" aria-hidden="true"></span>In-engine demo <span class="clip-index" id="clip-index">1 / 11</span></div>
+          <div class="screen-bottom">
+            <div class="film-title"><span id="hero-family">Photoreal grounding</span><strong id="hero-name">Scene grounding</strong></div>
+            <div class="screen-actions"><button type="button" id="hero-replay" class="replay-shortcut" hidden>Model replay</button><button type="button" id="play-toggle" class="video-toggle" aria-label="Play featured demo"><span class="play-icon" aria-hidden="true"></span></button></div>
+          </div>
+        </div>
+        <div class="filmstrip" id="filmstrip" role="group" aria-label="Choose any of the eleven task demos"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="results" aria-labelledby="results-title">
+    <div class="section-head">
+      <div><div class="eyebrow"><i aria-hidden="true"></i>Evaluation snapshot <span class="date">Nov 3, 2026</span></div><h2 id="results-title">Frontier model results</h2></div>
+      <a class="button full-link" href="results.html"><span class="ico i-table" aria-hidden="true"></span>Full results</a>
+    </div>
+    <div class="snapshot" id="snapshot">
+      <div class="snapshot-controls">
+        <div class="filters">
+          <label>Task<select id="task-select" aria-label="Result task"><option value="PlaceOnBottom">Place on bottom</option></select></label>
+          <label>Condition<select id="condition-select" aria-label="Result condition"><option value="V">Visual (V)</option></select></label>
+        </div>
+        <span class="metric-name" id="metric-name">Success rate</span>
+      </div>
+      <div id="score-cards" class="score-cards" aria-live="polite"></div>
+      <div class="snapshot-note"><p id="condition-note"></p><a id="selected-detail" href="results.html?task=PlaceOnBottom">Task details</a></div>
+    </div>
+    <noscript><p>PlaceOnBottom, condition V, yielded 0.50 for Claude Fable 5, 0.95 for Claude Opus 5.5, 1.00 for GPT-6 Astra, and 1.00 for GPT-6.1 Sol. Each score uses 20 independent cases. <a href="data/frontier-snapshot.json">Download the complete snapshot.</a></p></noscript>
+    <p class="data-note">The snapshot includes 1,430 valid independent cases. Another 106 runs were recovered on November 26 and await local validation. <a href="results.html#scoring">Scoring and coverage</a></p>
+  </section>
+
+  <section class="gallery-band" id="gallery" aria-labelledby="gallery-title">
+    <div class="wrap section">
+      <div class="section-head"><div><div class="eyebrow"><i aria-hidden="true"></i>In-engine recordings</div><h2 id="gallery-title">Task gallery</h2></div><span class="gallery-total" id="gallery-count">11 tasks</span></div>
+      <p class="section-intro">Watch scripted demonstrations from all four task families, captured in the benchmark environments.</p>
+      <div id="families" class="family-filters" role="group" aria-label="Filter demos by family"></div>
+      <div id="gallery-grid" class="gallery-grid"></div>
+      <noscript><a href="assets/task-media/manifest.json">Browse the recording manifest</a></noscript>
+    </div>
+  </section>
+
+  <section id="paper" class="wrap section paper" aria-labelledby="paper-title">
+    <div class="eyebrow"><i aria-hidden="true"></i>Paper and citation</div>
+    <h2 id="paper-title">VeriWorld: A Verifiable Visual SWE-Bench for Spatial Reasoning in 3D Environments</h2>
+    <p class="authors">Yan Zheng, ShengYun Peng, Xuyao Liang, Xiaoyan Cong, Nuo Chen, Bangya Liu, Zihan Wang, Wenyan Cong, Zhiwen Fan, and Zhangyang Wang</p>
+    <div class="paper-links"><a href="https://arxiv.org/abs/2611.30226">arXiv:2611.30226</a><a href="https://neurips.cc/virtual/2026/loc/atlanta/poster/139095">NeurIPS 2026 poster</a><a href="https://github.com/VITA-Group/VeriWorld/blob/main/CITATION.cff">Citation file</a></div>
+    <details class="citation"><summary>BibTeX</summary><pre id="bibtex">@inproceedings{veriworld2026,
+  title = {VeriWorld: A Verifiable Visual SWE-Bench for Spatial Reasoning in 3D Environments},
+  author = {Zheng, Yan and Peng, ShengYun and Liang, Xuyao and Cong, Xiaoyan and Chen, Nuo and Liu, Bangya and Wang, Zihan and Cong, Wenyan and Fan, Zhiwen and Wang, Zhangyang},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year = {2026}
+}</pre><button class="button" id="copy-citation" type="button">Copy BibTeX</button><span role="status" id="copy-status"></span></details>
+  </section>
+</main>
+<footer class="page-footer"><div class="wrap"><a class="brand" href="#main"><span class="cube" aria-hidden="true"></span>VeriWorld</a><a href="https://github.com/yanyanzheng96/VeriWorld-release/releases/tag/paper-artifacts-2026-11-03-rc1">Evaluation runtime release</a></div></footer>
+<dialog id="demo-dialog" aria-labelledby="demo-title">
+  <div class="dialog-heading"><div><p id="demo-family"></p><h2 id="demo-title">Task demo</h2></div><button type="button" id="close-dialog" class="close" aria-label="Close task demo">×</button></div>
+  <div class="demo-sources" id="demo-sources" role="group" aria-label="Choose recording" hidden>
+    <button type="button" id="demo-scripted">Task demo</button><button type="button" id="demo-model">Model replay</button>
+  </div>
+  <video id="demo-video" playsinline muted controls preload="none"></video>
+  <div class="dialog-info"><p id="demo-caption"></p><div><span id="demo-meta"></span><a id="demo-result-link" href="results.html">View task results</a></div></div>
+</dialog>
+</body>
+</html>
