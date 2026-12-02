@@ -1,10 +1,10 @@
 const copyLink = document.getElementById("copy-prompt");
 const source = document.getElementById("full-prompt");
 const statusText = document.getElementById("copy-status");
-const kitLink = document.getElementById("prompt-kit-url");
-
-// Give the coding agent a usable kit URL on both localhost and project sites.
-kitLink.textContent = kitLink.href;
+// The copied prompt must work outside this page, including on repository subpaths.
+for (const link of source.querySelectorAll("a[href]")) {
+  link.textContent = link.href;
+}
 
 copyLink.addEventListener("click", async event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

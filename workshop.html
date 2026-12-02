@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Build an Unreal Test for VLMs · VeriWorld</title>
-  <meta name="description" content="Which spring can bounce its ball above the gold line? Build a visual test, let a VLM choose a spring and watch Unreal score its shot.">
+  <title>Build an Unreal Test for VLMs and Computer-Use Agents · VeriWorld</title>
+  <meta name="description" content="Build a spring test in Unreal. A VLM answers from four clean frames. A player or computer-use agent clicks a spring. One CUDA verifier measures both answers.">
   <link rel="icon" href="assets/project-icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/project.css">
   <link rel="stylesheet" href="css/tutorial.css">
@@ -19,25 +19,32 @@
 <main id="main"><article>
   <header class="opening reading">
     <p class="eyebrow">Coding-agent tutorial</p>
-    <h1>Build an Unreal Test<br> <em>for VLMs</em></h1>
-    <p class="intro"><strong>Which spring can bounce its ball above the gold line?</strong> Watch three identical balls jump. Pick left, center or right. Unreal fires the spring you chose and checks where its ball goes.</p>
+    <h1>Build an Unreal test for<br> <em>VLMs and computer-use agents</em></h1>
+    <p class="intro"><strong>Which spring sends its ball’s center above the gold line?</strong> Give a VLM four images of the bounce. Give a player or a computer-use agent the same question in the game window. Whichever spring they choose, Unreal fires it and measures the peak.</p>
     <p class="prompt-action"><a id="copy-prompt" href="#full-prompt">Copy the full prompt for your coding agent</a> <span id="copy-status" role="status" aria-live="polite"></span></p>
     <div id="full-prompt" class="prompt-source" tabindex="-1" aria-label="Full coding-agent prompt">
-      <p>Build and run a visual test called Spring Line in the released VeriWorld Unreal runtime. Ask a vision-language model which spring can bounce its ball above the gold line.</p>
-      <p>Start with the public source at https://github.com/VITA-Group/VeriWorld (commit 1ae377c5211a851502989e9fca9ca7b72c60f02a). On Windows with an NVIDIA GPU, use the pinned repo’s downloader to fetch and verify the Windows runtime from https://github.com/yanyanzheng96/VeriWorld-release/releases/tag/paper-artifacts-2026-11-03-rc1. Get the Spring Line source and setup instructions from the tutorial kit at <a id="prompt-kit-url" href="assets/agent-tutorial/agent-tutorial-kit.zip">assets/agent-tutorial/agent-tutorial-kit.zip</a></p>
-      <p>Put three coil springs side by side with identical balls, equal starting compression and a gold line 170 cm above the floor. Vary the spring stiffness so only one ball’s center clears the line. Use the runtime CUDA simulation to measure height. Record all three balls bouncing together from one fixed camera. Then reset and fire only the spring the player selects.</p>
-      <p>First use the reference and contrast controllers on seed 0. Show a winning shot and a miss from the same layout, with the observed peak heights and the Unreal replay. Swap the left and right springs, keep everything else fixed and verify that the winning choice moves with the spring.</p>
-      <p>Connect my configured VLM using spring_loop.py. If I have no configured endpoint, follow local-qwen/README.md in the kit to run the local model. Send the four trial images in time order. Ask for one JSON action such as {"spring":"left"}, with left, center and right as the legal choices. Apply the reply in Unreal. Save the input frames, original reply, chosen spring, measured peak and verdict. Mark invalid replies or interrupted runs as unscored.</p>
-      <p>Run both the base and swapped layouts with the frames harness. Repeat each with the peaks harness, which adds the measured peak height of each trial ball. Use the same model settings and identical frames within each pair. Run spring_diagnose.py as the results arrive. Show me the four choices and outcomes, explain which observation changed a decision, and suggest one follow-up test for any apparent side preference.</p>
+      <p>Build and run Spring Line, an Unreal visual test for a VLM and a computer-use agent. Use a Windows machine with an NVIDIA GPU. Clone https://github.com/VITA-Group/VeriWorld at commit 1ae377c5211a851502989e9fca9ca7b72c60f02a. Use its downloader to verify and extract the release F Windows binary. Download the native playtest and API Inspector kit from <a id="prompt-native-url" href="assets/agent-tutorial/native-playtest-kit.zip">assets/agent-tutorial/native-playtest-kit.zip</a>. Follow its README to play and collect a native receipt. Get the controlled diagnostic experiments from <a id="prompt-kit-url" href="assets/agent-tutorial/agent-tutorial-kit.zip">assets/agent-tutorial/agent-tutorial-kit.zip</a>.</p>
+      <p>Place three equally compressed springs side by side with identical balls and a gold line 170 cm above the floor. Set their stiffness so only one ball’s center clears it. Ask “Which spring sends its ball’s center above the gold line?” Define one answer object with a single spring field. Its legal values are left, center and right. For either interface, launch only the selected spring and pass when the CUDA-measured peak of the ball’s center exceeds 170 cm.</p>
+      <p>Open the live Unreal window for my first playtest. Show the question and the three labeled answers. Let me choose left, center or right by pressing 1, 2 or 3 or by clicking the labeled choices in the viewport. Let me watch again with Space and start a fresh seeded game with Replay. Record the actual key or click, resolved answer and verifier result. Ask me to confirm the controls after playing. Then give a computer-use agent the same window and controls.</p>
+      <p>Connect my configured VLM. Automatically play the observation and capture the same scene without the player interface at ticks 0, 38, 60 and 83 of the 120 Hz simulation. Send the question and the four ordered frames, then accept one answer such as {"spring":"center"}. Keep keyboard instructions, Replay and the trial measurements out of this request. In the companion API Inspector show the exact messages, original frames and raw provider reply. During human play show how the recorded input maps to the same answer. Retain misses and unscored attempts.</p>
+      <p>Customize the test by swapping the left and right spring stiffnesses. First run the reference and contrast controllers to check the winning shot and a miss. Using the kit’s spring_loop.py and spring_diagnose.py, compare the base and swapped arrangements with four images alone and with the same images plus all three measured peaks. Keep seeds, model settings and media fixed within each pair. Show the saved choices, peaks and verdicts and propose the next trial that could distinguish difficulty reading motion from a side preference.</p>
     </div>
   </header>
+  <section class="interfaces" aria-labelledby="interfaces-heading">
+    <div class="reading"><h2 id="interfaces-heading">Answer the same question two ways</h2></div>
+    <div class="native-pair wide">
+      <figure><h3>Player or computer-use agent</h3><a href="assets/agent-tutorial/spring-player-answer.png"><img width="960" height="540" src="assets/agent-tutorial/spring-player-answer.png" alt="Live Unreal window with the spring question above the scene and Left, Center and Right answer buttons below it."></a><figcaption>Press Space to watch the bounce. Click a spring or press <strong>1</strong>, <strong>2</strong> or <strong>3</strong> to answer. For example, clicking the center button produces <code>{"spring":"center"}</code>. Replay starts a fresh seeded game and immediately plays its bounce.</figcaption></figure>
+      <figure><h3>Vision-language model</h3><a href="assets/agent-tutorial/spring-clean-qwen.png"><img width="666" height="704" src="assets/agent-tutorial/spring-clean-qwen.png" alt="API Inspector with the system instruction, one question, four clean spring frames, and Qwen’s response selecting left."></a><figcaption>The model gets four frames, the question and three legal choices. Here Qwen2.5-VL-3B-Instruct answered <code>{"spring":"left"}</code>. The selected ball reached <strong>94.14 cm</strong> and missed the <strong>170 cm</strong> line.</figcaption></figure>
+    </div>
+    <div class="reading details-copy"><p>On a player run, the Inspector maps the recorded keystroke or mouse click to the answer. On a model run, it shows the exact system and user messages, media and provider reply. You can copy the full request or response. The game log records viewing controls and repeat plays alongside the scored answer.</p><p>The native kit includes the Python task, input controls, verifier, model driver and Inspector, plus the Slang compute shader for spring physics. These run against the prebuilt Windows Unreal release, downloaded separately during setup.</p><p><a href="assets/agent-tutorial/native-playtest-kit.zip" download>Download the native playtest kit</a> · <a href="https://github.com/VITA-Group/VeriWorld/tree/gh-pages/native-playtest">Browse the tutorial source</a></p></div>
+  </section>
   <figure class="film wide">
     <video controls playsinline preload="metadata" poster="assets/agent-tutorial/poster.webp" aria-label="Three springs, one gold line. Narrated walkthrough of building a test for a vision-language model.">
       <source src="assets/agent-tutorial/tutorial.mp4" type="video/mp4">
       <track kind="captions" srclang="en" label="English" src="assets/agent-tutorial/tutorial.vtt">
       <track kind="chapters" srclang="en" label="Chapters" src="assets/agent-tutorial/chapters.vtt">
     </video>
-    <figcaption>From a prompt to a scored shot in Unreal. English narration and captions. The opening replays show scripted choices.</figcaption>
+    <figcaption>The video walks through building the spring scene, checking scripted shots and changing the model’s observations to investigate a miss. English narration and captions.</figcaption>
   </figure>
   <section class="reading">
     <h2>Watch a hit and a miss</h2>
@@ -48,10 +55,9 @@
     </div>
   </section>
   <section class="reading" id="builder">
-    <h2>Give your coding agent the brief</h2>
-    <blockquote><span>Prompt</span>Clone VeriWorld and download its Windows runtime. Build a scene with three coil springs, three identical balls and a gold finish line. Let all three bounce once so I can compare them. Then let me fire just one spring. If the center of its ball clears the line, I win. Show me a winning shot and a miss.</blockquote>
+    <h2>Build the scene against the release</h2>
     <p>The <a href="assets/agent-tutorial/agent-tutorial-kit.zip" download>tutorial kit</a> includes this scene and the commands to reproduce it. The springs start equally compressed. Only their stiffness differs. A runtime CUDA kernel moves the balls, and Unreal draws the motion. The same device buffer supplies the height used for scoring.</p>
-    <p>To run the worked example, put the kit ZIP in an empty folder. Run these commands in PowerShell on a Windows machine with an NVIDIA GPU, Python 3.13, Git and FFmpeg on PATH. The runtime archive is 4.81 GB. <a href="https://github.com/VITA-Group/VeriWorld/tree/1ae377c5211a851502989e9fca9ca7b72c60f02a">Source</a> · <a href="https://github.com/yanyanzheng96/VeriWorld-release/releases/tag/paper-artifacts-2026-11-03-rc1">Binary</a></p>
+    <p>Place both kit ZIPs in an empty folder. Run these commands in PowerShell on a Windows machine with an NVIDIA GPU, Python 3.13, Git and FFmpeg on PATH. The runtime archive is 4.81 GB. <a href="https://github.com/VITA-Group/VeriWorld/tree/1ae377c5211a851502989e9fca9ca7b72c60f02a">Source</a> · <a href="https://github.com/yanyanzheng96/VeriWorld-release/releases/tag/paper-artifacts-2026-11-03-rc1">Binary</a></p>
     <pre><code>git clone https://github.com/VITA-Group/VeriWorld.git
 git -C VeriWorld checkout 1ae377c5211a851502989e9fca9ca7b72c60f02a
 py -3.13 -m venv .venv
@@ -61,8 +67,11 @@ $src = (Resolve-Path VeriWorld).Path
 &amp; $py "$src/download_veriworld.py" windows --output downloads
 &amp; $py -m zipfile -e downloads/VeriWorld-Windows-hardened-F.zip runtime
 $bin = (Get-ChildItem runtime -Recurse -File -Filter demo1-Win64-Shipping.exe).FullName
+&amp; $py -m zipfile -e native-playtest-kit.zip .
 &amp; $py -m zipfile -e agent-tutorial-kit.zip .
-Set-Location agent-tutorial-kit
+&amp; $py native-playtest/native_play.py --source $src --binary $bin --mode human --output runs/human-01</code></pre>
+    <p>Play a shot and confirm the controls in Unreal. The native kit’s README shows how to use that human receipt for computer-use and model evaluations. To capture a scripted reference shot with the experiment kit, close the playtest and run the following commands in the same shell.</p>
+    <pre><code>Set-Location agent-tutorial-kit
 &amp; $py capture_springs.py --source $src --binary $bin --variant base --controller reference --output runs/first-movie</code></pre>
   </section>
   <section class="reading">
@@ -75,9 +84,11 @@ Set-Location agent-tutorial-kit
     <p>Run the same controls with <code>--variant swap</code> and new output folders. On seed 0, the winning spring moves from right to left.</p>
   </section>
   <section class="reading" id="run">
-    <h2>Let a VLM choose</h2>
-    <blockquote><span>Connect the model</span>Show my vision-language model four images from the trial bounce, in time order. Ask which spring it wants to fire. Apply its choice in Unreal, record the ball’s highest point and save the original reply next to the images.</blockquote>
-    <p>Copy the release config and enter your vision model’s endpoint, ID and expected returned ID. Set <code>VERIWORLD_API_KEY</code> in your environment. The release client sends the four images and the question in one request. A reply such as <code>{"spring":"left"}</code> launches that ball.</p>
+    <h2>Define the model’s view and answer</h2>
+    <p>In the native playtest a second Unreal camera captures the scene at simulation ticks 0, 38, 60 and 83. Each image contains the physical clues: balls, springs and the gold line. Buttons and key bindings remain in the player window. The harness starts the observation automatically and asks one question after the bounce. In a test with multiple decisions, send the next observation after applying the preceding action and keep the messages the model actually received.</p>
+    <pre><code>{"type":"object","properties":{"spring":{"enum":["left","center","right"]}},
+ "required":["spring"],"additionalProperties":false}</code></pre>
+    <p>To run the kit’s four-frame diagnostic separately, enter the endpoint, model ID and expected returned ID in the release configuration. Set <code>VERIWORLD_API_KEY</code> in your environment. The model chooses a lane and the engine scores that shot.</p>
     <pre><code>Copy-Item "$src/model_configs.example.json" model_configs.json
 # Edit the config for your vision model. Keep its entry name as example-model.
 $model = @('--model-config', 'model_configs.json', '--model', 'example-model')
@@ -93,8 +104,8 @@ $model = @('--model-config', 'model_configs.json', '--model', 'example-model')
 &amp; $py spring_loop.py @engine @model --variant swap --harness frames --output runs/swap-frames
 &amp; $py spring_loop.py @engine @model --variant swap --harness peaks --output runs/swap-peaks
 &amp; $py spring_diagnose.py runs</code></pre>
-    <div class="model-case"><h3>What one VLM actually chose</h3>
-      <p>We ran Qwen2.5-VL-3B-Instruct locally. Each cell below is one model reply followed by a real shot in Unreal. Within each row both requests used the same four images.</p>
+    <div class="model-case"><h3>What changed Qwen’s choice?</h3>
+      <p>The table comes from the kit’s separate four-condition experiment with Qwen2.5-VL-3B-Instruct. Each cell is one model reply followed by a real Unreal shot. Both requests in a row used the same four images.</p>
       <table><caption>Seed 0. The ball must clear 170 cm.</caption><thead><tr><th scope="col">Strong spring</th><th scope="col">Four images</th><th scope="col">Same images + heights</th></tr></thead><tbody>
       <tr><th scope="row">Right</th><td>Left · 94 cm · Miss</td><td>Right · 237 cm · Hit</td></tr>
       <tr><th scope="row">Left after swap</th><td>Left · 237 cm · Hit</td><td>Left · 237 cm · Hit</td></tr>
@@ -109,7 +120,8 @@ $model = @('--model-config', 'model_configs.json', '--model', 'example-model')
     <p>The report keeps the original choices and scores. One recovery suggests the next test. Repeated, matched trials are needed to distinguish a recurring error from a lucky choice.</p>
   </section>
   <section class="examples" id="starters"><div class="reading">
-    <h2>Try another test</h2>
+    <h2>Design the controls for your next test</h2>
+    <p>Start with the value you want the model to return. For a force-setting task, define the force range and units, then let a player drag a handle to set that same value. For a sequence task, let them press the labeled controls in order. Send both interfaces’ answers through the same verifier. Validate the keyboard and mouse mapping in a human playtest before a computer-use evaluation.</p>
     <p>The kit also includes rolling a marble down a chute, steering a glider through rings and recalling three flashes in order. For a deeper CUDA example, follow the <a href="advanced-waves.html">wave-control tutorial</a>.</p>
   </div>
   <figure class="film wide"><video controls playsinline muted preload="none" poster="assets/agent-tutorial/ten-games.webp" aria-label="Ten more examples of Unreal tests for VLMs"><source src="assets/agent-tutorial/ten-games.mp4" type="video/mp4"></video><figcaption>Ten more tasks, recorded in the public Windows runtime. <a href="assets/agent-tutorial/agent-tutorial-kit.zip" download>Download the playable examples</a></figcaption></figure></section>

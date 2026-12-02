@@ -38,6 +38,15 @@ pre code{font-size:.85rem;overflow-wrap:normal}
 .shot-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.35rem 0}
 .shot-pair img{display:block;width:100%;aspect-ratio:16/9;border-radius:4px}
 .shot-pair figcaption strong{color:var(--ink)}
+.interfaces{margin:clamp(2.5rem,5vw,4.5rem) 0}
+.native-pair{display:grid;grid-template-columns:1.25fr 1fr;align-items:start;gap:clamp(1rem,3vw,2.5rem);margin-block:1.55rem}
+.native-pair figure{min-width:0}
+.native-pair h3{font-size:1.12rem;margin-bottom:.65rem}
+.native-pair a,.native-pair img{display:block}
+.native-pair img{width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
+.native-pair figcaption{font-size:1rem;line-height:1.55}
+.details-copy p{font-size:1.06rem;line-height:1.66;margin-top:.8rem}
+@media(max-width:720px){.native-pair{grid-template-columns:1fr;gap:1.8rem}}
 @media(max-width:600px){.shot-pair{grid-template-columns:1fr;gap:1.3rem}}
 .model-case{margin:2rem 0;padding:1.25rem 0;border-block:1px solid var(--line)}
 .model-case h3{font-size:1.55rem;letter-spacing:-.04em;margin:0 0 .6rem}
