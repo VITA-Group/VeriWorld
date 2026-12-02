@@ -6,3 +6,4 @@ __pycache__/
 .env
 model_configs.json
 model_configs.local.json
+/runs/

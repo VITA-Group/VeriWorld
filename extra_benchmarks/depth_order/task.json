@@ -1,0 +1,10 @@
+{
+  "id": "depth_order",
+  "version": 1,
+  "title": "Pillar depth order",
+  "description": "Choose which of two equally tall, colored pillars is closer to the camera in a rendered Unreal scene.",
+  "seeds": [
+    0,
+    1
+  ]
+}

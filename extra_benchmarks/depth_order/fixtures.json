@@ -1,0 +1,6 @@
+[
+  {"seed": 0, "actions": [{"pillar": "blue"}], "expected": "PASS"},
+  {"seed": 0, "actions": [{"pillar": "orange"}], "expected": "FAIL"},
+  {"seed": 1, "actions": [{"pillar": "orange"}], "expected": "PASS"},
+  {"seed": 1, "actions": [{"pillar": "blue"}], "expected": "FAIL"}
+]

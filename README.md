@@ -23,6 +23,19 @@ deterministic verification and configurable model API clients.
 See [task input conditions](docs/input_conditions.md) for the observations,
 metadata and feedback supplied in each task's V/S/C or auxiliary configuration.
 
+## Contribute a benchmark unit
+
+Have a spatial reasoning task to test? Add a folder under
+[`extra_benchmarks/`](extra_benchmarks/) and open a pull request. Each unit defines
+what the model sees, which answers or actions it can return, and how Unreal
+verifies the outcome. Include scripted examples of a correct and an incorrect
+answer so reviewers can reproduce the scoring without a model API key.
+
+Start with the [contribution guide](CONTRIBUTING.md) and the
+[two-pillar depth task](extra_benchmarks/depth_order/). Once merged, the new unit
+appears in `python run_task.py --list` as `extra/<id>`. The 11 paper tasks keep
+their existing names and scoring.
+
 ## Download the Windows or Linux runtime
 
 The runtime binary is **not** stored in this repository; download it from the

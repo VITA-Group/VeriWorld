@@ -22,8 +22,8 @@ ATTACHED = {'MazeNavFPS', 'TunnelNav3D', 'Billiards'}
 
 def parse():
  p=argparse.ArgumentParser(description=__doc__)
- p.add_argument('--task',choices=TASKS)
- p.add_argument('--seed',type=int,default=0)
+ p.add_argument('--task',metavar='NAME',help='A paper task or extra/<community_id>. See --list.')
+ p.add_argument('--seed',type=int,help='Defaults to 0 for paper tasks or the first declared community seed')
  p.add_argument('--model')
  p.add_argument('--configs',type=Path,default=ROOT/'model_configs.json')
  p.add_argument('--build',type=Path)
@@ -41,6 +41,10 @@ def parse():
  p.add_argument('--dry-run',action='store_true',help='Print CLI arguments without starting a runtime or API call')
  p.add_argument('--check',action='store_true',help='Check local dependencies and runtime paths without an API call')
  p.add_argument('--list',action='store_true')
+ group=p.add_argument_group('community benchmark contributions')
+ group.add_argument('--validate-extra',action='store_true',help='Check community manifests and fixtures without running contributed code')
+ group.add_argument('--test-extra',action='store_true',help='Run every reference fixture for the selected community task on Unreal')
+ group.add_argument('--answer',action='append',metavar='JSON',help='Supply a community task action instead of calling a model. Repeat for multiple decisions.')
  return p,p.parse_args()
 
 def runtime_path(explicit):
@@ -181,9 +185,12 @@ async def launch(a,build,out,spec):
 def main():
  if len(sys.argv)>1 and sys.argv[1]=='_worker':return worker(Path(sys.argv[2]))
  parser,a=parse()
- if a.list:
-  for task in TASKS:print(task)
-  return 0
+ if a.list or a.validate_extra or a.test_extra or a.answer is not None or (a.task and a.task.startswith('extra/')):
+  from veriworld.community.cli import community_command
+  try:return community_command(a,ROOT,TASKS,runtime_path)
+  except (ValueError,OSError) as exc:parser.error(str(exc))
+ if a.task is not None and a.task not in TASKS:parser.error('Unknown task. Use --list to see available task names.')
+ if a.seed is None:a.seed=0
  build=runtime_path(a.build)
  if not build.is_file():parser.error('Runtime executable does not exist: '+str(build))
  if a.check:
