@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Build an Unreal Test for VLMs and Computer-Use Agents · VeriWorld</title>
-  <meta name="description" content="Build a spring test in Unreal. A VLM answers from four clean frames. A player or computer-use agent clicks a spring. One CUDA verifier measures both answers.">
+  <meta name="description" content="Build an Unreal spring test for VLMs and computer-use agents, verify its scoring, and learn how to contribute a task to VeriWorld through a pull request.">
   <link rel="icon" href="assets/project-icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/project.css">
   <link rel="stylesheet" href="css/tutorial.css">
@@ -125,6 +125,15 @@ $model = @('--model-config', 'model_configs.json', '--model', 'example-model')
     <p>The kit also includes rolling a marble down a chute, steering a glider through rings and recalling three flashes in order. For a deeper CUDA example, follow the <a href="advanced-waves.html">wave-control tutorial</a>.</p>
   </div>
   <figure class="film wide"><video controls playsinline muted preload="none" poster="assets/agent-tutorial/ten-games.webp" aria-label="Ten more examples of Unreal tests for VLMs"><source src="assets/agent-tutorial/ten-games.mp4" type="video/mp4"></video><figcaption>Ten more tasks, recorded in the public Windows runtime. <a href="assets/agent-tutorial/agent-tutorial-kit.zip" download>Download the playable examples</a></figcaption></figure></section>
+  <section class="reading" id="contribute" aria-labelledby="contribute-title">
+    <h2 id="contribute-title">Contribute a benchmark task</h2>
+    <p>What else should an agent be able to judge in 3D? In the <code>depth_order</code> example, the agent sees a blue pillar and an orange pillar and chooses the closer one. A second seed swaps their distances. Unreal measures both depths, so a reviewer can check exactly why a choice passes or fails.</p>
+    <p>In a checkout of the community runner, copy <code>extra_benchmarks/depth_order/</code> to a new folder and give it your task ID. Put the seeds in <code>task.json</code>, the observations, actions and verifier in <code>task.py</code>, and a known correct and incorrect answer for the same seed in <code>fixtures.json</code>. Describe the task in <code>README.md</code>.</p>
+    <p>Run these commands from the repository root, substituting your task ID in the second command. Set <code>VERIWORLD_BUILD</code> to your Unreal release executable first. The checks use scripted answers and need no model API key.</p>
+    <pre><code>python run_task.py --validate-extra
+python run_task.py --task extra/depth_order --test-extra</code></pre>
+    <p>Include a rendered observation and the expected and actual verdicts when you <a href="https://github.com/VITA-Group/VeriWorld/compare?expand=1&amp;template=community_benchmark.md">open a pull request</a> from your fork against <code>VITA-Group/VeriWorld:main</code>. After merge, <code>python run_task.py --list</code> shows your task as <code>extra/&lt;id&gt;</code>.</p>
+  </section>
 </article></main>
 <footer class="reading end"><a href="index.html">VeriWorld project overview</a></footer>
 </body>
