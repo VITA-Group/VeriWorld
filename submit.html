@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Submit Your Task · VeriWorld</title>
+  <meta name="description" content="Contribute a reproducible Unreal task to the VeriWorld community benchmark. Explore the pillar depth example and follow the repository submission guide.">
+  <meta property="og:image" content="assets/community/pillar-depth.png">
+  <link rel="icon" href="assets/project-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/project.css">
+  <link rel="stylesheet" href="css/submit.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast"><nav class="wrap nav" aria-label="Project navigation">
+    <a class="brand" href="index.html"><span class="cube" aria-hidden="true"></span>VeriWorld</a>
+    <div class="navlinks"><a href="index.html">Project overview</a><a href="workshop.html">Build a test</a></div>
+  </nav></header>
+  <main id="main">
+    <div class="submission-hero"><div class="wrap submission-layout">
+      <section aria-labelledby="submission-title">
+        <h1 id="submission-title">Submit your <em>task</em></h1>
+        <p>What should an agent be able to judge in 3D? Build a scene in Unreal, give the agent a decision to make, and define an outcome the engine can check.</p>
+        <p>Share your task through a GitHub pull request. Once merged, anyone can find it in the VeriWorld catalog and run it with their own model.</p>
+        <a class="button primary" id="readme-guide" href="https://github.com/VITA-Group/VeriWorld/blob/main/README.md#contribute-a-benchmark-unit">Read the submission guide in the README</a>
+      </section>
+      <figure>
+        <img width="960" height="540" src="assets/community/pillar-depth.png" alt="A tall blue pillar and a smaller-looking orange pillar stand on a lined floor in Unreal.">
+        <figcaption><strong>Which pillar is closer to the camera?</strong> The model answers with a color. In this frame, Unreal measures the blue pillar at 315.91 cm and the orange one at 485.49 cm along the camera’s viewing direction. A second seed swaps their depths.</figcaption>
+      </figure>
+    </div></div>
+    <section class="wrap submission-files" aria-labelledby="files-title">
+      <h2 id="files-title">What goes in your pull request?</h2>
+      <p>Add one folder under <code>extra_benchmarks/&lt;your_task_id&gt;/</code>.</p>
+      <dl>
+        <div><dt>Scene and scoring</dt><dd>Use <code>task.py</code> to build the scene, collect answers or actions, and verify the outcome against the engine state.</dd></div>
+        <div><dt>Reproducible cases</dt><dd>Declare seeds in <code>task.json</code>. In <code>fixtures.json</code>, give a passing answer and a legal failing answer for the same seed so reviewers can check both.</dd></div>
+        <div><dt>Player instructions</dt><dd>Explain the objective, observations and allowed actions in your task’s <code>README.md</code>. If it has a playable interface, show how keyboard and mouse inputs map to those actions.</dd></div>
+      </dl>
+    </section>
+  </main>
+  <script>
+    // The local preview can show the matching README before the release is merged.
+    if (["127.0.0.1", "localhost", "[::1]"].includes(location.hostname)) {
+      const preview = "local-readme.html";
+      fetch(preview, {method: "HEAD"}).then(response => {
+        if (response.ok) document.getElementById("readme-guide").href = preview + "#contribute-a-benchmark-unit";
+      }).catch(() => {});
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+.submission-hero {
+  background: #f8f8fc;
+  border-bottom: 1px solid var(--line);
+}
+.submission-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(2.4rem, 6vw, 5.3rem);
+}
+.submission-layout h1 {
+  font-size: clamp(3.15rem, 6.5vw, 5.9rem);
+  font-weight: 620;
+  line-height: .99;
+  letter-spacing: -.07em;
+}
+.submission-layout h1 em {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+}
+.submission-layout section p {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 1.08rem;
+  max-width: 40ch;
+}
+.submission-layout .button { margin-top: 1.4rem; }
+.submission-layout img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .55rem;
+}
+.submission-layout figcaption {
+  margin-top: .75rem;
+  color: var(--muted);
+  font-size: .95rem;
+}
+.submission-layout figcaption strong { color: var(--ink); }
+.submission-files { padding-block: clamp(2rem, 4vw, 3.8rem); }
+.submission-files h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+.submission-files p { margin-top: .85rem; }
+.submission-files dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 3rem);
+  margin: 1.5rem 0 0;
+}
+.submission-files dl div { border-top: 1px solid var(--line); padding-top: .9rem; }
+.submission-files dt { font-weight: 680; }
+.submission-files dd { margin: .4rem 0 0; color: var(--muted); }
+.submission-files code { overflow-wrap: anywhere; font-family: var(--mono); font-size: .89em; }
+@media (max-width: 700px) {
+  .submission-layout, .submission-files dl { grid-template-columns: 1fr; }
+  .submission-layout section p { max-width: none; }
+}
