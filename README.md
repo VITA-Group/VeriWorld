@@ -1,5 +1,49 @@
 # VeriWorld
 
+Accepted to the **NeurIPS 2026 Evaluations and Datasets Track**, our paper
+introduces **VeriWorld**, a public toolkit for building and sharing spatial
+reasoning benchmarks in Unreal Engine. Researchers can contribute a task
+through a GitHub pull request that defines what the agent sees, which actions
+it can take, and how Unreal scores them, with reproducible examples of
+correct and incorrect answers. Once merged, the task appears automatically in
+the shared catalog. A task can score a vision-language model’s answer and the
+equivalent keyboard or mouse input from a human player or computer-use agent
+with the same verifier. We used VeriWorld to build 11 tasks, including maze
+navigation and billiards. On tasks with matched input conditions, models often
+performed better when given explicit spatial information than when they had
+to infer it from rendered scenes. [Paper](https://arxiv.org/abs/2611.30226) ·
+[Contribution guide](CONTRIBUTING.md)
+
+## Contribute a benchmark unit
+
+The two-pillar example asks which pillar is closer to the camera. The model
+sees one image and answers with a color. The verifier checks the answer against
+the pillar depths measured in Unreal. To create a task, copy the example into
+a new folder under `extra_benchmarks/`, choose a unique task ID, and define
+the observations, actions, and scoring rule. [Two-pillar example](extra_benchmarks/depth_order/)
+
+From the repository root, check the task files and confirm that `extra/<id>`
+appears in the launcher. Both commands run without Unreal or a model account.
+
+```sh
+python run_task.py --validate-extra
+python run_task.py --list
+```
+
+With `VERIWORLD_BUILD` set to the packaged Unreal executable, replay the
+example's four scripted cases. Two give the correct answer and two give a
+legal wrong answer.
+
+```sh
+python run_task.py --task extra/depth_order --test-extra
+```
+
+Run the same check with your task ID and include the expected and observed
+outcomes in your pull request. Once merged, anyone can select the task with
+`--task extra/<id>`. [Open a benchmark pull request](https://github.com/VITA-Group/VeriWorld/compare?expand=1&template=community_benchmark.md)
+
+## Release artifacts
+
 The release task code is maintained in [VITA-Group/VeriWorld](https://github.com/VITA-Group/VeriWorld).
 This migration imports the published release source without changing its task
 implementations, tests, fixtures or supporting result CSVs.
@@ -17,24 +61,8 @@ The task dataset is mirrored on Hugging Face at
 [yanyanzheng96/VeriWorld](https://huggingface.co/datasets/yanyanzheng96/VeriWorld)
 (CSV views of the task catalogue, fixtures and runtime recipes, with Croissant metadata).
 
-Executable tasks for spatial reasoning in interactive 3D environments, with
-deterministic verification and configurable model API clients.
-
 See [task input conditions](docs/input_conditions.md) for the observations,
 metadata and feedback supplied in each task's V/S/C or auxiliary configuration.
-
-## Contribute a benchmark unit
-
-Have a spatial reasoning task to test? Add a folder under
-[`extra_benchmarks/`](extra_benchmarks/) and open a pull request. Each unit defines
-what the model sees, which answers or actions it can return, and how Unreal
-verifies the outcome. Include scripted examples of a correct and an incorrect
-answer so reviewers can reproduce the scoring without a model API key.
-
-Start with the [contribution guide](CONTRIBUTING.md) and the
-[two-pillar depth task](extra_benchmarks/depth_order/). Once merged, the new unit
-appears in `python run_task.py --list` as `extra/<id>`. The 11 paper tasks keep
-their existing names and scoring.
 
 ## Download the Windows or Linux runtime
 
